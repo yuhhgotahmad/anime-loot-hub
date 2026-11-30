@@ -1,0 +1,2213 @@
+[
+  {
+    "_id": {
+      "$oid": "6af4475fc0f73c3288011a67"
+    },
+    "tradeId": "TRD-MWBZTUBWBNOI",
+    "userId": {
+      "$oid": "6ae8d72d9db622078b9a3281"
+    },
+    "creatorName": "ahmii",
+    "creatorEmail": "ahmiimod@gmail.com",
+    "creatorRole": "moderator",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9dc6a7a880d280b3074f6"
+        },
+        "name": "Void Lightning Greatsword",
+        "image": "weapon_void_greatsword.png",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af4475fc0f73c3288011a68"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "95000"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2e"
+        },
+        "name": "Celestial Crown Halo",
+        "image": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "120000"
+        },
+        "rarity": "Mythic",
+        "category": "Relic",
+        "demand": "Extreme",
+        "_id": {
+          "$oid": "6af4475fc0f73c3288011a69"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "120000"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "25000"
+      },
+      "diffPercent": {
+        "$numberInt": "26"
+      },
+      "status": "WIN",
+      "summary": "Win / Profit (+25,000 Diamonds)"
+    },
+    "note": "",
+    "status": "active",
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794393951731"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794393951731"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af452d265121bf90e59cc7c"
+    },
+    "tradeId": "TRD-MWC1KNWYBF2J",
+    "userId": {
+      "$oid": "6ae8d72d9db622078b9a3281"
+    },
+    "creatorName": "ahmii",
+    "creatorEmail": "ahmiimod@gmail.com",
+    "creatorRole": "moderator",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9dc6a7a880d280b3074f6"
+        },
+        "name": "Void Lightning Greatsword",
+        "image": "weapon_void_greatsword.png",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af452d265121bf90e59cc7d"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "95000"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "rarity": "Legendary",
+        "category": "Weapon",
+        "demand": "High",
+        "_id": {
+          "$oid": "6af452d265121bf90e59cc7e"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "45000"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "-50000"
+      },
+      "diffPercent": {
+        "$numberInt": "-53"
+      },
+      "status": "LOSS",
+      "summary": "Overpay / Loss (-50,000 Diamonds)"
+    },
+    "note": "Trading Void Greatsword for Katana! Fast accept.",
+    "status": "active",
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794396882708"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794396882708"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af456378fc006ba413cb7cf"
+    },
+    "tradeId": "TRD-MWC23AICNJYS",
+    "userId": {
+      "$oid": "6af456378fc006ba413cb7ce"
+    },
+    "creatorName": "customtrader999",
+    "creatorEmail": "customtrader999@gmail.com",
+    "creatorRole": "user",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9dc6a7a880d280b3074f6"
+        },
+        "name": "Void Lightning Greatsword",
+        "image": "weapon_void_greatsword.png",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af456378fc006ba413cb7d0"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "95000"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "rarity": "Legendary",
+        "category": "Weapon",
+        "demand": "High",
+        "_id": {
+          "$oid": "6af456378fc006ba413cb7d1"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "45000"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "-50000"
+      },
+      "diffPercent": {
+        "$numberInt": "-53"
+      },
+      "status": "LOSS",
+      "summary": "Overpay / Loss (-50,000 Diamonds)"
+    },
+    "note": "Custom trader test",
+    "status": "active",
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794397751800"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794397751800"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af456ba8fc006ba413cb7d2"
+    },
+    "tradeId": "TRD-MWC262ZFE1BD",
+    "userId": {
+      "$oid": "6ae8d72d9db622078b9a3281"
+    },
+    "creatorName": "ahmii",
+    "creatorEmail": "ahmiimod@gmail.com",
+    "creatorRole": "moderator",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9d936fe868e680b3f07e0"
+        },
+        "name": "Kitsune Fox",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400",
+        "value": {
+          "$numberInt": "250"
+        },
+        "rarity": "Prismatic",
+        "category": "Pet",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af456ba8fc006ba413cb7d3"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae9dc6a7a880d280b3074f6"
+        },
+        "name": "Void Lightning Greatsword",
+        "image": "weapon_void_greatsword.png",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af456ba8fc006ba413cb7d4"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "95250"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6af1b98abc8067fa8ace7416"
+        },
+        "name": "Sufyan Don",
+        "image": "https://res.cloudinary.com/moen8kcv/image/upload/v1794226569/anime_loot_hub/items/xsgtwxetlbumvoc2uz75.jpg",
+        "value": {
+          "$numberInt": "999999"
+        },
+        "rarity": "Mythic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af456ba8fc006ba413cb7d5"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "999999"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "904749"
+      },
+      "diffPercent": {
+        "$numberInt": "950"
+      },
+      "status": "WIN",
+      "summary": "Win / Profit (+904,749 Diamonds)"
+    },
+    "note": "Trading Void Greatsword & Kitsune Fox for Sufyan Don! Fast trade.",
+    "status": "active",
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794397882014"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794397882014"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af456d48fc006ba413cb7dc"
+    },
+    "tradeId": "TRD-MWC26NJ603RP",
+    "userId": {
+      "$oid": "6ae8dba3a4d533197058a20f"
+    },
+    "creatorName": "M.Ahmad",
+    "creatorEmail": "bloxlux001@gmail.com",
+    "creatorRole": "user",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9d936fe868e680b3f07e0"
+        },
+        "name": "Kitsune Fox",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400",
+        "value": {
+          "$numberInt": "250"
+        },
+        "rarity": "Prismatic",
+        "category": "Pet",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af456d48fc006ba413cb7dd"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae9dc6a7a880d280b3074f6"
+        },
+        "name": "Void Lightning Greatsword",
+        "image": "weapon_void_greatsword.png",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af456d48fc006ba413cb7de"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "95250"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6af1b98abc8067fa8ace7416"
+        },
+        "name": "Sufyan Don",
+        "image": "https://res.cloudinary.com/moen8kcv/image/upload/v1794226569/anime_loot_hub/items/xsgtwxetlbumvoc2uz75.jpg",
+        "value": {
+          "$numberInt": "999999"
+        },
+        "rarity": "Mythic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af456d48fc006ba413cb7df"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "999999"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "904749"
+      },
+      "diffPercent": {
+        "$numberInt": "950"
+      },
+      "status": "WIN",
+      "summary": "Win / Profit (+904,749 Diamonds)"
+    },
+    "note": "Trading Void Greatsword & Kitsune Fox for Sufyan Don! Fast trade.",
+    "status": "active",
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794397908644"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794397908644"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af45c4b926faccf7566bbfe"
+    },
+    "tradeId": "TRD-MWC30N4HD6SK",
+    "userId": {
+      "$oid": "6ae8d72d9db622078b9a3281"
+    },
+    "creatorName": "ahmii",
+    "creatorEmail": "ahmiimod@gmail.com",
+    "creatorRole": "moderator",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9d936fe868e680b3f07e0"
+        },
+        "name": "Kitsune Fox",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400",
+        "value": {
+          "$numberInt": "250"
+        },
+        "rarity": "Prismatic",
+        "category": "Pet",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af45c4b926faccf7566bbff"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae9dc6a7a880d280b3074f6"
+        },
+        "name": "Void Lightning Greatsword",
+        "image": "weapon_void_greatsword.png",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af45c4b926faccf7566bc00"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "95250"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "rarity": "Legendary",
+        "category": "Weapon",
+        "demand": "High",
+        "_id": {
+          "$oid": "6af45c4b926faccf7566bc01"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "45000"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "-50250"
+      },
+      "diffPercent": {
+        "$numberInt": "-53"
+      },
+      "status": "LOSS",
+      "summary": "Overpay / Loss (-50,250 Diamonds)"
+    },
+    "note": "Trading Void Greatsword & Kitsune Fox for Katana! Fast accept.",
+    "status": "active",
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794399307803"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794399307803"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af45c5f926faccf7566bc02"
+    },
+    "tradeId": "TRD-MWC311YP0DF5",
+    "userId": {
+      "$oid": "6ae8d72d9db622078b9a3281"
+    },
+    "creatorName": "ahmii",
+    "creatorEmail": "ahmiimod@gmail.com",
+    "creatorRole": "moderator",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9dc6a7a880d280b3074f6"
+        },
+        "name": "Void Lightning Greatsword",
+        "image": "weapon_void_greatsword.png",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af45c5f926faccf7566bc03"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "95000"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "rarity": "Legendary",
+        "category": "Weapon",
+        "demand": "High",
+        "_id": {
+          "$oid": "6af45c5f926faccf7566bc04"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "45000"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "-50000"
+      },
+      "diffPercent": {
+        "$numberInt": "-53"
+      },
+      "status": "LOSS",
+      "summary": "Overpay / Loss (-50,000 Diamonds)"
+    },
+    "note": "",
+    "status": "active",
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794399327027"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794399327027"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af4651f926faccf7566bc47"
+    },
+    "tradeId": "TRD-MWC4D2FRCTEJ",
+    "userId": {
+      "$oid": "6ae8d72d9db622078b9a3281"
+    },
+    "creatorName": "ahmii",
+    "creatorEmail": "ahmiimod@gmail.com",
+    "creatorRole": "moderator",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9d936fe868e680b3f07e0"
+        },
+        "name": "Kitsune Fox",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400",
+        "value": {
+          "$numberInt": "250"
+        },
+        "rarity": "Prismatic",
+        "category": "Pet",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af4651f926faccf7566bc48"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae9dc6a7a880d280b3074f6"
+        },
+        "name": "Void Lightning Greatsword",
+        "image": "weapon_void_greatsword.png",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af4651f926faccf7566bc49"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "95250"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6af1b98abc8067fa8ace7416"
+        },
+        "name": "Sufyan Don",
+        "image": "/sufyan_don.jpg",
+        "value": {
+          "$numberInt": "999999"
+        },
+        "rarity": "Mythic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af4651f926faccf7566bc4a"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "999999"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "904749"
+      },
+      "diffPercent": {
+        "$numberInt": "950"
+      },
+      "status": "WIN",
+      "summary": "Win / Profit (+904,749 Diamonds)"
+    },
+    "note": "Trading Void Greatsword & Kitsune Fox for Sufyan Don! Fast trade.",
+    "status": "active",
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794401567128"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794401567128"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af465b0926faccf7566bc5f"
+    },
+    "tradeId": "TRD-MWC4G6GP2R0G",
+    "userId": {
+      "$oid": "6ae8d72d9db622078b9a3281"
+    },
+    "creatorName": "ahmii",
+    "creatorEmail": "ahmiimod@gmail.com",
+    "creatorRole": "moderator",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9dc6a7a880d280b3074f6"
+        },
+        "name": "Void Lightning Greatsword",
+        "image": "weapon_void_greatsword.png",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af465b0926faccf7566bc60"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6aeefc19bdad7c968fc2f177"
+        },
+        "name": "jjk oc paint",
+        "image": "https://res.cloudinary.com/moen8kcv/image/upload/v1794047045/anime_loot_hub/items/erp7vwisfuc4yxazv7e3.png",
+        "value": {
+          "$numberInt": "5555"
+        },
+        "rarity": "Mythic",
+        "category": "Skin",
+        "demand": "9/10",
+        "_id": {
+          "$oid": "6af465b0926faccf7566bc61"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "100555"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6af1b98abc8067fa8ace7416"
+        },
+        "name": "Sufyan Don",
+        "image": "/sufyan_don.jpg",
+        "value": {
+          "$numberInt": "999999"
+        },
+        "rarity": "Mythic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af465b0926faccf7566bc62"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "999999"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "899444"
+      },
+      "diffPercent": {
+        "$numberInt": "894"
+      },
+      "status": "WIN",
+      "summary": "Win / Profit (+899,444 Diamonds)"
+    },
+    "note": "",
+    "status": "active",
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794401712314"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794401712314"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af465b7926faccf7566bc63"
+    },
+    "tradeId": "TRD-MWC4GC7ZR84R",
+    "userId": {
+      "$oid": "6ae8d72d9db622078b9a3281"
+    },
+    "creatorName": "ahmii",
+    "creatorEmail": "ahmiimod@gmail.com",
+    "creatorRole": "moderator",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9dc6a7a880d280b3074f6"
+        },
+        "name": "Void Lightning Greatsword",
+        "image": "weapon_void_greatsword.png",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af465b7926faccf7566bc64"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6aeefc19bdad7c968fc2f177"
+        },
+        "name": "jjk oc paint",
+        "image": "https://res.cloudinary.com/moen8kcv/image/upload/v1794047045/anime_loot_hub/items/erp7vwisfuc4yxazv7e3.png",
+        "value": {
+          "$numberInt": "5555"
+        },
+        "rarity": "Mythic",
+        "category": "Skin",
+        "demand": "9/10",
+        "_id": {
+          "$oid": "6af465b7926faccf7566bc65"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "100555"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6af1b98abc8067fa8ace7416"
+        },
+        "name": "Sufyan Don",
+        "image": "/sufyan_don.jpg",
+        "value": {
+          "$numberInt": "999999"
+        },
+        "rarity": "Mythic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af465b7926faccf7566bc66"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "999999"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "899444"
+      },
+      "diffPercent": {
+        "$numberInt": "894"
+      },
+      "status": "WIN",
+      "summary": "Win / Profit (+899,444 Diamonds)"
+    },
+    "note": "",
+    "status": "active",
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794401719777"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794401719777"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af46621926faccf7566bc67"
+    },
+    "tradeId": "TRD-MWC4ILQJ0MDG",
+    "userId": {
+      "$oid": "6ae8d72d9db622078b9a3281"
+    },
+    "creatorName": "ahmii",
+    "creatorEmail": "ahmiimod@gmail.com",
+    "creatorRole": "moderator",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2c"
+        },
+        "name": "Shadow Phoenix Pet",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "85000"
+        },
+        "rarity": "Mythic",
+        "category": "Pet",
+        "demand": "Extreme",
+        "_id": {
+          "$oid": "6af46621926faccf7566bc68"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "rarity": "Legendary",
+        "category": "Weapon",
+        "demand": "High",
+        "_id": {
+          "$oid": "6af46621926faccf7566bc69"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "130000"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6af1b98abc8067fa8ace7416"
+        },
+        "name": "Sufyan Don",
+        "image": "/sufyan_don.jpg",
+        "value": {
+          "$numberInt": "999999"
+        },
+        "rarity": "Mythic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af46621926faccf7566bc6a"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "999999"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "869999"
+      },
+      "diffPercent": {
+        "$numberInt": "669"
+      },
+      "status": "WIN",
+      "summary": "Win / Profit (+869,999 Diamonds)"
+    },
+    "note": "",
+    "status": "active",
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794401825420"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794401825420"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af5929520458c2e7ba021c6"
+    },
+    "tradeId": "TRD-MWDEB6XY3963",
+    "userId": {
+      "$oid": "6ae8d72d9db622078b9a3281"
+    },
+    "creatorName": "ahmii",
+    "creatorEmail": "ahmiimod@gmail.com",
+    "creatorRole": "moderator",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9dc6a7a880d280b3074f6"
+        },
+        "name": "Void Lightning Greatsword",
+        "image": "weapon_void_greatsword.png",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af5929520458c2e7ba021c7"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "95000"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "rarity": "Legendary",
+        "category": "Weapon",
+        "demand": "High",
+        "_id": {
+          "$oid": "6af5929520458c2e7ba021c8"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "45000"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "-50000"
+      },
+      "diffPercent": {
+        "$numberInt": "-53"
+      },
+      "status": "LOSS",
+      "summary": "Overpay / Loss (-50,000 Diamonds)"
+    },
+    "note": "",
+    "status": "active",
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794478742001"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794478742001"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af5970a20458c2e7ba022f1"
+    },
+    "tradeId": "TRD-MWDEZN2QAAXZ",
+    "userId": {
+      "$oid": "6ae8d72d9db622078b9a3281"
+    },
+    "creatorName": "ahmii",
+    "creatorEmail": "ahmiimod@gmail.com",
+    "creatorRole": "moderator",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2c"
+        },
+        "name": "Shadow Phoenix Pet",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "85000"
+        },
+        "rarity": "Mythic",
+        "category": "Pet",
+        "demand": "Extreme",
+        "_id": {
+          "$oid": "6af5970a20458c2e7ba022f2"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "rarity": "Legendary",
+        "category": "Weapon",
+        "demand": "High",
+        "_id": {
+          "$oid": "6af5970a20458c2e7ba022f3"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "130000"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6af1b98abc8067fa8ace7416"
+        },
+        "name": "Sufyan Don",
+        "image": "/sufyan_don.jpg",
+        "value": {
+          "$numberInt": "999999"
+        },
+        "rarity": "Mythic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af5970a20458c2e7ba022f4"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "999999"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "869999"
+      },
+      "diffPercent": {
+        "$numberInt": "669"
+      },
+      "status": "WIN",
+      "summary": "Win / Profit (+869,999 Diamonds)"
+    },
+    "note": "Trading Shadow Phoenix Pet & Demon Slayer Katana for Sufyan Don! Fast trade.",
+    "status": "active",
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794479882644"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794479882644"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af5972820458c2e7ba022f5"
+    },
+    "tradeId": "TRD-MWDF0AD07V2L",
+    "userId": {
+      "$oid": "6af594ad20458c2e7ba022f0"
+    },
+    "creatorName": "muzamil",
+    "creatorEmail": "muzamil@gmail.com",
+    "creatorRole": "user",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2c"
+        },
+        "name": "Shadow Phoenix Pet",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "85000"
+        },
+        "rarity": "Mythic",
+        "category": "Pet",
+        "demand": "Extreme",
+        "_id": {
+          "$oid": "6af5972820458c2e7ba022f6"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "rarity": "Legendary",
+        "category": "Weapon",
+        "demand": "High",
+        "_id": {
+          "$oid": "6af5972820458c2e7ba022f7"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "130000"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6af1b98abc8067fa8ace7416"
+        },
+        "name": "Sufyan Don",
+        "image": "/sufyan_don.jpg",
+        "value": {
+          "$numberInt": "999999"
+        },
+        "rarity": "Mythic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af5972820458c2e7ba022f8"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "999999"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "869999"
+      },
+      "diffPercent": {
+        "$numberInt": "669"
+      },
+      "status": "WIN",
+      "summary": "Win / Profit (+869,999 Diamonds)"
+    },
+    "note": "Trading Shadow Phoenix Pet & Demon Slayer Katana for Sufyan Don! Fast trade.",
+    "status": "active",
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794479912821"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794479912821"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af5a15f268f50917065f624"
+    },
+    "tradeId": "TRD-MWDGKC43PY0K",
+    "userId": {
+      "$oid": "6af594ad20458c2e7ba022f0"
+    },
+    "creatorName": "muzamil",
+    "creatorEmail": "muzamil@gmail.com",
+    "creatorRole": "user",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2c"
+        },
+        "name": "Shadow Phoenix Pet",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "85000"
+        },
+        "rarity": "Mythic",
+        "category": "Pet",
+        "demand": "Extreme",
+        "_id": {
+          "$oid": "6af5a15f268f50917065f625"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "rarity": "Legendary",
+        "category": "Weapon",
+        "demand": "High",
+        "_id": {
+          "$oid": "6af5a15f268f50917065f626"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "130000"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6af1b98abc8067fa8ace7416"
+        },
+        "name": "Sufyan Don",
+        "image": "/sufyan_don.jpg",
+        "value": {
+          "$numberInt": "999999"
+        },
+        "rarity": "Mythic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af5a15f268f50917065f627"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "999999"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "869999"
+      },
+      "diffPercent": {
+        "$numberInt": "669"
+      },
+      "status": "WIN",
+      "summary": "Win / Profit (+869,999 Diamonds)"
+    },
+    "note": "Trading Shadow Phoenix Pet & Demon Slayer Katana for Sufyan Don! Fast trade.",
+    "status": "active",
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794482527838"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794482527838"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af5a812269a2a6bcbeb82d8"
+    },
+    "tradeId": "TRD-MWDHL2X0XUMA",
+    "userId": {
+      "$oid": "6ad37e0edcb458d7c4672d14"
+    },
+    "creatorName": "Ahmii Gill",
+    "creatorEmail": "ahmii104@gmail.com",
+    "creatorRole": "admin",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "rarity": "Legendary",
+        "category": "Weapon",
+        "demand": "High",
+        "_id": {
+          "$oid": "6af5a812269a2a6bcbeb82d9"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "45000"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9d936fe868e680b3f07e0"
+        },
+        "name": "Kitsune Fox",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400",
+        "value": {
+          "$numberInt": "250"
+        },
+        "rarity": "Prismatic",
+        "category": "Pet",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af5a812269a2a6bcbeb82da"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "250"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "-44750"
+      },
+      "diffPercent": {
+        "$numberInt": "-99"
+      },
+      "status": "LOSS",
+      "summary": "Overpay / Loss (-44,750 Diamonds)"
+    },
+    "note": "",
+    "status": "active",
+    "approvedBy": "Admin",
+    "approvedAt": {
+      "$date": {
+        "$numberLong": "1794484242180"
+      }
+    },
+    "rejectedBy": null,
+    "rejectedAt": null,
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794484242181"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794484242181"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af5ad94fe11bdb5249b9de7"
+    },
+    "tradeId": "TRD-MWDIFB4CKFO5",
+    "userId": {
+      "$oid": "6ae9d8e4fe868e680b3f07df"
+    },
+    "creatorName": "M.Ahmad",
+    "creatorEmail": "bloxlux0001@gmail.com",
+    "creatorRole": "user",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9d936fe868e680b3f07e0"
+        },
+        "name": "Kitsune Fox",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400",
+        "value": {
+          "$numberInt": "250"
+        },
+        "rarity": "Prismatic",
+        "category": "Pet",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af5ad94fe11bdb5249b9de8"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "250"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "rarity": "Legendary",
+        "category": "Weapon",
+        "demand": "High",
+        "_id": {
+          "$oid": "6af5ad94fe11bdb5249b9de9"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "45000"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "44750"
+      },
+      "diffPercent": {
+        "$numberInt": "17900"
+      },
+      "status": "WIN",
+      "summary": "Win / Profit (+44,750 Diamonds)"
+    },
+    "note": "",
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "rejectedBy": null,
+    "rejectedAt": null,
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794485652497"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794485652497"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af5b6760e99d0fb39907223"
+    },
+    "tradeId": "TRD-MWDJS1QZEY9B",
+    "userId": {
+      "$oid": "6ae8d72d9db622078b9a3281"
+    },
+    "creatorName": "ahmii",
+    "creatorEmail": "ahmiimod@gmail.com",
+    "creatorRole": "moderator",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9d936fe868e680b3f07e0"
+        },
+        "name": "Kitsune Fox",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400",
+        "value": {
+          "$numberInt": "250"
+        },
+        "rarity": "Prismatic",
+        "category": "Pet",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af5b6760e99d0fb39907224"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae9dc6a7a880d280b3074f6"
+        },
+        "name": "Void Lightning Greatsword",
+        "image": "weapon_void_greatsword.png",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af5b6760e99d0fb39907225"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "95250"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6af1b98abc8067fa8ace7416"
+        },
+        "name": "Sufyan Don",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400",
+        "value": {
+          "$numberInt": "150000"
+        },
+        "rarity": "Mythic",
+        "category": "Weapon",
+        "demand": "Extreme",
+        "_id": {
+          "$oid": "6af5b6760e99d0fb39907226"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "150000"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "54750"
+      },
+      "diffPercent": {
+        "$numberInt": "57"
+      },
+      "status": "WIN",
+      "summary": "Win / Profit (+54,750 Diamonds)"
+    },
+    "note": "Trading Void Greatsword & Kitsune Fox for Sufyan Don! Fast trade.",
+    "status": "active",
+    "approvedBy": "Moderator",
+    "approvedAt": {
+      "$date": {
+        "$numberLong": "1794487926491"
+      }
+    },
+    "rejectedBy": null,
+    "rejectedAt": null,
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794487926496"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794487926496"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af5c2396a9b050af2ea97f2"
+    },
+    "tradeId": "TRD-MWDLKKXV9BPA",
+    "userId": {
+      "$oid": "6ae8d72d9db622078b9a3281"
+    },
+    "creatorName": "ahmii",
+    "creatorEmail": "ahmiimod@gmail.com",
+    "creatorRole": "moderator",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9dc6a7a880d280b3074f6"
+        },
+        "name": "Void Lightning Greatsword",
+        "image": "weapon_void_greatsword.png",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10"
+      },
+      {
+        "itemId": {
+          "$oid": "6ae9d936fe868e680b3f07e0"
+        },
+        "name": "Kitsune Fox",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400",
+        "value": {
+          "$numberInt": "250"
+        },
+        "rarity": "Prismatic",
+        "category": "Pet",
+        "demand": "10/10"
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "95250"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6af1b98abc8067fa8ace7416"
+        },
+        "name": "Sufyan Don",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400",
+        "value": {
+          "$numberInt": "150000"
+        },
+        "rarity": "Mythic",
+        "category": "Weapon",
+        "demand": "Extreme"
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "150000"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "54750"
+      },
+      "diffPercent": {
+        "$numberInt": "57"
+      },
+      "status": "WIN",
+      "summary": "Win / Profit (+54,750 Diamonds)"
+    },
+    "note": "Trading Void Greatsword & Kitsune Fox for Sufyan Don! Fast trade.",
+    "status": "active",
+    "approvedBy": "Moderator",
+    "approvedAt": {
+      "$date": {
+        "$numberLong": "1794490937347"
+      }
+    },
+    "rejectedBy": null,
+    "rejectedAt": null,
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794490937357"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794490937357"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af69d1284975487d7bc8b20"
+    },
+    "tradeId": "TRD-MWEIXECXDTMQ",
+    "userId": {
+      "$oid": "6ae8d72d9db622078b9a3281"
+    },
+    "creatorName": "ahmii",
+    "creatorEmail": "ahmiimod@gmail.com",
+    "creatorRole": "moderator",
+    "creatorAvatar": "",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9d936fe868e680b3f07e0"
+        },
+        "name": "Kitsune Fox",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400",
+        "value": {
+          "$numberInt": "250"
+        },
+        "rarity": "Prismatic",
+        "category": "Pet",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af69d1284975487d7bc8b21"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae9dc6a7a880d280b3074f6"
+        },
+        "name": "Void Lightning Greatsword",
+        "image": "weapon_void_greatsword.png",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af69d1284975487d7bc8b22"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "95250"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6af1b98abc8067fa8ace7416"
+        },
+        "name": "Sufyan Don",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400",
+        "value": {
+          "$numberInt": "150000"
+        },
+        "rarity": "Mythic",
+        "category": "Weapon",
+        "demand": "Extreme",
+        "_id": {
+          "$oid": "6af69d1284975487d7bc8b23"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "150000"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "54750"
+      },
+      "diffPercent": {
+        "$numberInt": "57"
+      },
+      "status": "WIN",
+      "summary": "Win / Profit (+54,750 Diamonds)"
+    },
+    "note": "Trading Void Greatsword & Kitsune Fox for Sufyan Don!",
+    "status": "active",
+    "approvedBy": "Moderator",
+    "approvedAt": {
+      "$date": {
+        "$numberLong": "1794546962673"
+      }
+    },
+    "rejectedBy": null,
+    "rejectedAt": null,
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794546962683"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794546962683"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af6f968bae3f9a9285fa3b2"
+    },
+    "tradeId": "TRD-MWEX01IL84VC",
+    "userId": {
+      "$oid": "6ad35d494a7f899e0f614e07"
+    },
+    "creatorName": "Wolf X",
+    "creatorEmail": "bloxlux04@gmail.com",
+    "creatorRole": "user",
+    "creatorAvatar": "https://lh3.googleusercontent.com/a/ACg8ocKppmdiCQedNdUBL7rzofeDCnTovNDesR_ssmLO_wlAao5dVb0=s96-c",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9dc6a7a880d280b3074f6"
+        },
+        "name": "Void Lightning Greatsword",
+        "image": "weapon_void_greatsword.png",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af6f968bae3f9a9285fa3b3"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "95000"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "rarity": "Legendary",
+        "category": "Weapon",
+        "demand": "High",
+        "_id": {
+          "$oid": "6af6f968bae3f9a9285fa3b4"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "45000"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "-50000"
+      },
+      "diffPercent": {
+        "$numberInt": "-53"
+      },
+      "status": "LOSS",
+      "summary": "Overpay / Loss (-50,000 Diamonds)"
+    },
+    "note": "Trading Void Greatsword for Demon Slayer Katana! Fast accept.",
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "rejectedBy": null,
+    "rejectedAt": null,
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794570600633"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794570600633"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af6fa57bae3f9a9285fa3f0"
+    },
+    "tradeId": "TRD-MWEX5645DSZ0",
+    "userId": {
+      "$oid": "6af6f801bae3f9a9285fa3b1"
+    },
+    "creatorName": "Wolf X",
+    "creatorEmail": "bloxlux0011@gmail.com",
+    "creatorRole": "user",
+    "creatorAvatar": "https://lh3.googleusercontent.com/a/default-user",
+    "giveItems": [
+      {
+        "itemId": {
+          "$oid": "6ae9dc6a7a880d280b3074f6"
+        },
+        "name": "Void Lightning Greatsword",
+        "image": "weapon_void_greatsword.png",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af6fa57bae3f9a9285fa3f1"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "95000"
+    },
+    "wantItems": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "rarity": "Legendary",
+        "category": "Weapon",
+        "demand": "High",
+        "_id": {
+          "$oid": "6af6fa57bae3f9a9285fa3f2"
+        }
+      }
+    ],
+    "wantTotalValue": {
+      "$numberInt": "45000"
+    },
+    "calculation": {
+      "diffValue": {
+        "$numberInt": "-50000"
+      },
+      "diffPercent": {
+        "$numberInt": "-53"
+      },
+      "status": "LOSS",
+      "summary": "Overpay / Loss (-50,000 Diamonds)"
+    },
+    "note": "Trading Void Greatsword for Demon Slayer Katana! Fast accept.",
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "rejectedBy": null,
+    "rejectedAt": null,
+    "views": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794570839863"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794570839863"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af702caf19547b0983d4ac7"
+    },
+    "tradeId": "TRD-EU9T98",
+    "userId": {
+      "$oid": "6ad35d494a7f899e0f614e07"
+    },
+    "creatorName": "Wolf X",
+    "creatorEmail": "bloxlux04@gmail.com",
+    "creatorRole": "user",
+    "creatorAvatar": "https://lh3.googleusercontent.com/a/ACg8ocKppmdiCQedNdUBL7rzofeDCnTovNDesR_ssmLO_wlAao5dVb0=s96-c",
+    "giveItems": [
+      {
+        "name": "Void Lightning Greatsword",
+        "image": "",
+        "value": {
+          "$numberInt": "95000"
+        },
+        "rarity": "Prismatic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af702caf19547b0983d4ac8"
+        }
+      }
+    ],
+    "wantItems": [
+      {
+        "name": "Crimson Demon Blade",
+        "image": "",
+        "value": {
+          "$numberInt": "65000"
+        },
+        "rarity": "Mythic",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6af702caf19547b0983d4ac9"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "95000"
+    },
+    "wantTotalValue": {
+      "$numberInt": "65000"
+    },
+    "valueDiff": {
+      "$numberInt": "-30000"
+    },
+    "tradeVerdict": "LOSS",
+    "note": "Looking for fast trade!",
+    "status": "active",
+    "offersCount": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794573002827"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794573002827"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0532a53cad8a550401dbd5"
+    },
+    "tradeId": "TRD-UEHI2P",
+    "userId": {
+      "$oid": "6ad35d494a7f899e0f614e07"
+    },
+    "creatorName": "Wolf X",
+    "creatorEmail": "bloxlux04@gmail.com",
+    "creatorRole": "user",
+    "creatorAvatar": "https://lh3.googleusercontent.com/a/ACg8ocKppmdiCQedNdUBL7rzofeDCnTovNDesR_ssmLO_wlAao5dVb0=s96-c",
+    "giveItems": [
+      {
+        "name": "Celestial Phoenix Blade",
+        "image": "/logo.png",
+        "value": {
+          "$numberInt": "180000"
+        },
+        "rarity": "Legendary",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6b0532a53cad8a550401dbd6"
+        }
+      }
+    ],
+    "wantItems": [
+      {
+        "name": "Dragon Slayer Katana",
+        "image": "/logo.png",
+        "value": {
+          "$numberInt": "175000"
+        },
+        "rarity": "Legendary",
+        "category": "Weapon",
+        "demand": "10/10",
+        "_id": {
+          "$oid": "6b0532a53cad8a550401dbd7"
+        }
+      }
+    ],
+    "giveTotalValue": {
+      "$numberInt": "180000"
+    },
+    "wantTotalValue": {
+      "$numberInt": "175000"
+    },
+    "valueDiff": {
+      "$numberInt": "-5000"
+    },
+    "tradeVerdict": "FAIR",
+    "note": "Live socket test",
+    "status": "active",
+    "offersCount": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795502757712"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795502757712"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  }
+]

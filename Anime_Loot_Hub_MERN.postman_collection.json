@@ -1,0 +1,239 @@
+{
+	"info": {
+		"_postman_id": "mern-anime-loot-hub-v2",
+		"name": "Anime Loot Hub - Full MERN Stack API",
+		"description": "Production MERN Stack collection (MongoDB, Express, React, Node) with separate modules for Auth/Users, Items Catalog, and Trades.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Auth & Users",
+			"item": [
+				{
+					"name": "Google Auth (Token Only - scripts464@gmail.com Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNjcmlwdHM0NjRAZ21haWwuY29tIiwibmFtZSI6IlNjcmlwdHMgQWRtaW4iLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvZGVmYXVsdC11c2VyIn0=.c2lnbmF0dXJl\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/auth/google",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"auth",
+								"google"
+							]
+						},
+						"description": "Login using Google Auth Token only. No email/password required in body. Server decodes JWT token, assigns admin role to scripts464@gmail.com, and returns active session."
+					}
+				},
+				{
+					"name": "Standard Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"scripts464@gmail.com\",\n  \"password\": \"AnimeLoot@2026\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get All Users (Admin Only)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-user-email",
+								"value": "scripts464@gmail.com"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"users"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Items Catalog",
+			"item": [
+				{
+					"name": "Get Approved Catalog Items",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/items?status=approved",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"items"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "approved"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Item By Slug (e.g. void-lightning-greatsword)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/items/slug/void-lightning-greatsword",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"items",
+								"slug",
+								"void-lightning-greatsword"
+							]
+						}
+					}
+				},
+				{
+					"name": "Add New Item",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "x-user-email",
+								"value": "scripts464@gmail.com"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Dragon Slayer Odachi\",\n  \"value\": 180000,\n  \"rarity\": \"Mythic\",\n  \"category\": \"Weapon\",\n  \"demand\": \"Extreme\",\n  \"image\": \"https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400\",\n  \"creatorEmail\": \"scripts464@gmail.com\",\n  \"creatorName\": \"Scripts Admin\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/items",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"items"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Trades",
+			"item": [
+				{
+					"name": "Get Active Trades (Live Floor)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/trades?status=active",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"trades"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "active"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Post Trade (Give Void & Kitsune for Sufyan Don)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userEmail\": \"ahmiimod@gmail.com\",\n  \"giveItemIds\": [\n    \"6ae9dc6a7a880d280b3074f6\",\n    \"6ae9d936fe868e680b3f07e0\"\n  ],\n  \"wantItemIds\": [\n    \"6af1b98abc8067fa8ace7416\"\n  ],\n  \"note\": \"Trading Void Greatsword & Kitsune Fox for Sufyan Don! Fast trade.\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/trades",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"trades"
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,19 @@
+# robots.txt for Anime Loot Hub
+# Controls search engine crawler access (Googlebot, Bingbot, etc.)
+
+User-agent: *
+Allow: /
+Allow: /trade
+Allow: /loot-items
+Allow: /values
+Allow: /item/
+
+# Disallow private user & administrative dashboards to save crawl budget
+Disallow: /dashboard/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /login
+Disallow: /signup
+
+# XML Sitemap Location
+Sitemap: https://animeloothub.com/sitemap.xml

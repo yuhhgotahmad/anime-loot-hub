@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Loot Items & Catalog | Anime Loot Hub</title>
+  <meta name="description" content="Browse all verified anime and Roblox weapons, pets, relics, and items with live trading values and demand stats.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://animeloothub.com/items">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://animeloothub.com/items">
+  <meta property="og:title" content="All Loot Items & Catalog | Anime Loot Hub">
+  <meta property="og:description" content="Explore verified anime loot values, inspect demand rankings, and trade exclusive items.">
+  <meta property="og:image" content="https://animeloothub.com/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/png" href="/logo.png">
+
+  <!-- 1. Schema.org JSON-LD Structured Data: Organization (Google Knowledge Graph) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Anime Loot Hub",
+    "alternateName": ["AnimeLoot.hub", "AnimeLootHub", "Anime Loot Vault"],
+    "url": "https://animeloothub.com/",
+    "logo": "https://animeloothub.com/logo.png",
+    "image": "https://animeloothub.com/logo.png",
+    "description": "Official trading platform, real-time value list, and community marketplace for verified Roblox and anime weapons, pets, relics, and skins.",
+    "email": "scripts464@gmail.com",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "scripts464@gmail.com",
+      "availableLanguage": ["English", "Urdu"]
+    },
+    "sameAs": [
+      "https://discord.gg/animeloothub",
+      "https://twitter.com/animeloothub"
+    ]
+  }
+  </script>
+
+  <!-- 2. Schema.org JSON-LD Structured Data: WebSite (Google Sitelinks Searchbox) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Anime Loot Hub",
+    "alternateName": "AnimeLoot.hub",
+    "url": "https://animeloothub.com/",
+    "description": "Real-time trading values, demand stats, and trade floor for Anime and Roblox items.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://animeloothub.com/?search={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <style>
+    .catalog-page-hero {
+      padding: 2.5rem 1.5rem 2.5rem;
+      max-width: 1380px;
+      margin: 0 auto;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .catalog-page-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: 9999px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      color: #A5B4FC;
+      margin-bottom: 0.75rem;
+    }
+    .catalog-page-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.5rem;
+    }
+    .catalog-page-desc {
+      font-size: 1rem;
+      color: #94A3B8;
+      max-width: 650px;
+      line-height: 1.6;
+      margin: 0 0 2rem;
+    }
+    .catalog-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: rgba(13, 18, 33, 0.65);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 20px;
+      padding: 0.85rem 1.25rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.5);
+    }
+    .catalog-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 220px;
+      flex: 1;
+      max-width: 360px;
+    }
+    .catalog-search-wrap svg {
+      position: absolute;
+      left: 14px;
+      pointer-events: none;
+      stroke: #94A3B8;
+      transition: stroke 0.2s ease;
+    }
+    .catalog-search-input {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 1.2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 9999px;
+      padding: 0.6rem 1rem 0.6rem 2.6rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #FFFFFF;
+      width: 100%;
+      outline: none;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-sizing: border-box;
+    }
+    .catalog-search-input::placeholder {
+      color: #64748B;
+    }
+    .catalog-search-input:focus {
+      border-color: rgba(167, 139, 250, 0.65);
+      border-top-color: #FFFFFF;
+      box-shadow: 0 0 16px rgba(139, 92, 246, 0.35), inset 0 1px 2px rgba(0, 0, 0, 0.3);
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .catalog-search-wrap:focus-within svg {
+      stroke: #A78BFA;
+    }
+    .filter-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 1.2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 9999px;
+      padding: 0.45rem 1.15rem;
+      font-size: 0.825rem;
+      font-weight: 700;
+      color: #94A3B8;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .filter-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.3);
+      border-top-color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .filter-btn.active {
+      background: rgba(139, 92, 246, 0.32);
+      color: #FFFFFF;
+      border: 1px solid rgba(167, 139, 250, 0.5);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transform: translateY(-2px);
+    }
+    .post-upload-zone {
+      border: 1.5px dashed rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .post-upload-zone:hover {
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="dashboard-body">
+
+  <!-- ==========================================
+       TOP FIXED NAVIGATION BAR
+       ========================================== -->
+  <header class="home-header">
+    <div class="home-header-inner">
+      <!-- Left: Brand Logo + Styled Typography -->
+      <a href="/" class="rscripts-brand" aria-label="Anime Loot Hub">
+        <img src="/logo.png" alt="Anime Loot Hub" class="brand-logo-img">
+        <span class="brand-text-block">
+          <span class="brand-main">AnimeLoot</span><span class="brand-tld">.hub</span>
+        </span>
+      </a>
+
+      <!-- Center: Floating Pill Capsule Navigation Island -->
+      <nav class="rscripts-nav-island" aria-label="Main Navigation">
+        <!-- 1. Home -->
+        <a href="/" id="nav-home" class="rscripts-nav-pill">
+          <span>Home</span>
+        </a>
+
+        <!-- 2. Trade Floor -->
+        <a href="/trade" id="nav-trade" class="rscripts-nav-pill">
+          <span>Trade Floor</span>
+          <span class="nav-live-dot" title="Live Trading Floor Active"></span>
+        </a>
+
+        <!-- 3. Dashboard (Admin / Mod Only) -->
+        <a href="/dashboard/item-manager" id="nav-dashboard" class="rscripts-nav-pill nav-dashboard-pill" style="display: none;">
+          <span class="dash-gear">⚙️</span>
+          <span>Dashboard</span>
+        </a>
+      </nav>
+
+      <!-- Right: User Auth Area -->
+      <div id="home-auth-area" class="rscripts-auth-area">
+        <a href="/login.html" class="rscripts-btn-signin header-btn">Sign In</a>
+        <a href="/signup.html" class="rscripts-btn-signup header-btn">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       MAIN CATALOG CONTENT
+       ========================================== -->
+  <main class="catalog-page-hero">
+    
+    <div class="catalog-page-badge">💎 OFFICIAL CATALOG</div>
+    <h1 class="catalog-page-title">All Anime & Roblox Loot Items</h1>
+    <p class="catalog-page-desc">
+      Explore verified trading values, demand rankings, and filter rare weapons, pets, relics, and skins with real-time community liquidity.
+    </p>
+
+    <!-- Controls Bar -->
+    <div class="catalog-bar-wrap">
+      
+      <!-- Search Input -->
+      <div class="catalog-search-wrap">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#94A3B8" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="catalog-search-input" class="catalog-search-input" placeholder="Search weapons, pets, relics, items..." autocomplete="off">
+      </div>
+
+      <!-- Category Filter Pills & Add Item -->
+      <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+        <div class="filter-pills">
+          <button type="button" class="filter-btn active" onclick="filterItems('All')">All Items</button>
+          <button type="button" class="filter-btn" onclick="filterItems('Weapon')">Weapons</button>
+          <button type="button" class="filter-btn" onclick="filterItems('Pet')">Pets</button>
+          <button type="button" class="filter-btn" onclick="filterItems('Relic')">Relics</button>
+        </div>
+
+        <!-- Add Item Button -->
+        <button type="button" id="btn-open-post-item" class="btn-action-3d" style="padding: 0.48rem 1.15rem; font-size: 0.825rem; display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;">
+          <span style="font-size: 0.95rem; line-height: 1;">➕</span> Add Item
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Items Grid Container -->
+    <div id="items-grid" class="items-grid">
+      <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: #64748B;">
+        Loading catalog items...
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==========================================
+       MODAL: "+ ADD ITEM" POPUP (OLX / Daraz Style)
+       ========================================== -->
+  <div id="modal-post-item" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="post-modal-title">
+    <div class="modal-card" style="max-width: 520px; width: 100%; max-height: 92vh; overflow-y: auto;">
+      
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem;">
+        <div>
+          <h2 id="post-modal-title" class="modal-title" style="font-size: 1.35rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span>📸</span> Post Item for Trade
+          </h2>
+          <p class="modal-desc" style="margin-top: 0.25rem;">Upload an image and set your item's trading value.</p>
+        </div>
+        <button type="button" id="btn-close-post-modal" class="modal-close-btn" aria-label="Close" style="background: none; border: none; font-size: 1.4rem; color: #64748B; cursor: pointer;">✕</button>
+      </div>
+
+      <form id="form-post-item" style="display: flex; flex-direction: column; gap: 1rem;">
+        <!-- Image Upload Box -->
+        <div class="form-group">
+          <label class="form-label" style="display: flex; justify-content: space-between;">
+            <span>Item Image <span style="color: #E11D48;">*</span></span>
+            <span style="font-size: 0.75rem; color: #64748B;">Device file or Web URL</span>
+          </label>
+          
+          <div id="dropzone-post-item" class="post-upload-zone" onclick="document.getElementById('file-post-item').click()">
+            <input type="file" id="file-post-item" accept="image/*" style="display: none;">
+            
+            <div id="post-preview-container" style="display: none; width: 100%; text-align: center;">
+              <img id="post-image-preview" src="" alt="Preview" style="max-height: 160px; max-width: 100%; object-fit: contain; border-radius: 8px;">
+              <p style="font-size: 0.75rem; color: #38BDF8; font-weight: 700; margin-top: 0.4rem;">Click to change photo</p>
+            </div>
+
+            <div id="post-upload-prompt" style="display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding: 1.25rem 0.5rem;">
+              <span style="font-size: 2.2rem;">📁</span>
+              <strong style="color: #F8FAFC; font-size: 0.95rem;">Click to Select Image from Device</strong>
+              <span style="font-size: 0.78rem; color: #64748B;">Supports PNG, JPG, WebP (up to 15MB)</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 0.5rem;">
+            <input type="url" id="post-image-url" class="form-input" placeholder="Or paste direct image URL (https://...)" style="font-size: 0.85rem; padding: 0.65rem 0.85rem;">
+          </div>
+        </div>
+
+        <!-- Item Name -->
+        <div class="form-group">
+          <label for="post-item-name" class="form-label">Item Name <span style="color: #E11D48;">*</span></label>
+          <input type="text" id="post-item-name" name="name" class="form-input" placeholder="e.g. Kitsune Fox, Void Greatsword" required>
+        </div>
+
+        <!-- Value & Demand Grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label for="post-item-value" class="form-label">Trading Value (💎) <span style="color: #E11D48;">*</span></label>
+            <input type="number" id="post-item-value" name="value" class="form-input" placeholder="e.g. 95000" min="0" required>
+          </div>
+
+          <div class="form-group">
+            <label for="post-item-demand" class="form-label">Demand</label>
+            <select id="post-item-demand" name="demand" class="form-input" style="height: 48px;">
+              <option value="10/10" selected>10/10 (Highest)</option>
+              <option value="9/10">9/10 (High)</option>
+              <option value="8/10">8/10 (Good)</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Extreme">Extreme</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category & Rarity Grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label for="post-item-category" class="form-label">Category</label>
+            <select id="post-item-category" name="category" class="form-input" style="height: 48px;">
+              <option value="Pet" selected>Pet</option>
+              <option value="Weapon">Weapon</option>
+              <option value="Relic">Relic</option>
+              <option value="Skin">Skin</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="post-item-rarity" class="form-label">Rarity</label>
+            <select id="post-item-rarity" name="rarity" class="form-input" style="height: 48px;">
+              <option value="Prismatic" selected>Prismatic</option>
+              <option value="Mythic">Mythic</option>
+              <option value="Legendary">Legendary</option>
+              <option value="Rare">Rare</option>
+              <option value="Common">Common</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Origin & Trend Grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label for="post-item-origin" class="form-label">Drop Source (Optional)</label>
+            <input type="text" id="post-item-origin" name="origin" class="form-input" placeholder="e.g. Raid Boss, Event">
+          </div>
+
+          <div class="form-group">
+            <label for="post-item-trend" class="form-label">Market Trend</label>
+            <select id="post-item-trend" name="trend" class="form-input" style="height: 48px;">
+              <option value="Rising" selected>Rising (📈)</option>
+              <option value="Stable">Stable (⚖️)</option>
+              <option value="Falling">Falling (📉)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="post-item-toast" style="display: none; padding: 0.75rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; text-align: center;"></div>
+
+        <div class="modal-actions" style="margin-top: 0.5rem; display: flex; gap: 0.75rem;">
+          <button type="button" id="btn-cancel-post-modal" class="btn-secondary" style="flex: 1; padding: 0.75rem;">Cancel</button>
+          <button type="submit" id="btn-submit-post-item" class="btn-action-3d" style="flex: 2; padding: 0.75rem;">Post Item Now &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    let allItems = [];
+    let currentCategoryFilter = 'all';
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function slugify(text) {
+      return (text || '').toString().toLowerCase().trim()
+        .replace(/\s+/g, '-')
+        .replace(/[^\w\-]+/g, '')
+        .replace(/\-\-+/g, '-');
+    }
+
+    function resolveItemImage(img) {
+      if (!img) return 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400';
+      if (img.startsWith('http://') || img.startsWith('https://') || img.startsWith('data:') || img.startsWith('/')) {
+        return img;
+      }
+      return '/' + img;
+    }
+
+    function normalizeCategory(cat) {
+      if (!cat) return '';
+      const c = cat.toLowerCase().trim();
+      if (c === 'all' || c.includes('all')) return 'all';
+      if (c.includes('pet')) return 'pet';
+      if (c.includes('weapon')) return 'weapon';
+      if (c.includes('relic')) return 'relic';
+      if (c.includes('skin')) return 'skin';
+      return c;
+    }
+
+    function getCategorySlug(category) {
+      const norm = normalizeCategory(category);
+      if (norm === 'weapon') return 'weapons';
+      if (norm === 'pet') return 'pets';
+      if (norm === 'relic') return 'relics';
+      if (norm === 'skin') return 'skins';
+      if (norm === 'all') return '';
+      return norm;
+    }
+
+    function getCategoryFromUrl() {
+      const path = (window.location.pathname || '').toLowerCase().replace(/\/+$/, '');
+      const searchParams = new URLSearchParams(window.location.search || '');
+
+      // 1. Check path: /items/weapons, /items/pets, /items/relics, /items/skins, /catalog/weapons, etc.
+      if (path.includes('/items/')) {
+        const slug = path.split('/items/')[1]?.split('/')[0];
+        if (slug) return normalizeCategory(slug);
+      }
+      if (path.includes('/catalog/')) {
+        const slug = path.split('/catalog/')[1]?.split('/')[0];
+        if (slug) return normalizeCategory(slug);
+      }
+      if (path.includes('/loot-items/')) {
+        const slug = path.split('/loot-items/')[1]?.split('/')[0];
+        if (slug) return normalizeCategory(slug);
+      }
+
+      // 2. Check query param: ?category=weapons or ?type=weapons
+      const catQuery = searchParams.get('category') || searchParams.get('type') || searchParams.get('c');
+      if (catQuery) {
+        return normalizeCategory(catQuery);
+      }
+
+      return 'all';
+    }
+
+    async function fetchItems() {
+      const container = document.getElementById("items-grid");
+      try {
+        const res = await fetch("/api/items");
+        const data = await res.json();
+        if (res.ok && data.success && Array.isArray(data.items)) {
+          allItems = data.items;
+          const currentCat = getCategoryFromUrl();
+          filterItems(currentCat, false);
+        } else {
+          container.innerHTML = `<p style="color: #64748B; grid-column: 1 / -1; text-align: center;">Could not load items.</p>`;
+        }
+      } catch (err) {
+        console.error("Error loading items:", err);
+        container.innerHTML = `<p style="color: #64748B; grid-column: 1 / -1; text-align: center;">Network error. Please try again.</p>`;
+      }
+    }
+
+    function renderItems(items) {
+      const container = document.getElementById("items-grid");
+      if (!container) return;
+
+      if (!items || items.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; background: rgba(14, 21, 42, 0.45); border: 1.5px dashed rgba(255, 255, 255, 0.15); border-radius: 16px;">
+            <p style="font-weight: 700; color: #F8FAFC; font-size: 1.05rem;">No items found matching your filter.</p>
+            <p style="color: #64748B; font-size: 0.85rem; margin-top: 0.25rem;">Try choosing another category or clearing your search.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        const origVal = Number(item.value) || 0;
+        const saleVal = Math.round(origVal * 0.8);
+        const cleanSlug = slugify(item.name);
+        return `
+          <a href="/item/${cleanSlug}" class="item-card-3d clickable-card" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; position: relative;">
+            <div class="item-image-wrap">
+              <span class="item-rarity-badge">${escapeHtml(item.rarity || "Legendary")}</span>
+              <span class="sale-badge-corner">-20% SALE</span>
+              <img class="item-image" src="${escapeHtml(resolveItemImage(item.image))}" alt="${escapeHtml(item.name)}" onerror="this.src='https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400';">
+            </div>
+            <div class="item-card-body">
+              <span class="item-category-tag">${escapeHtml(item.category || "Pet")} &bull; Demand: ${escapeHtml(item.demand || "High")}</span>
+              <h3 class="item-name">${escapeHtml(item.name)}</h3>
+              
+              <div class="item-value-box">
+                <span class="item-value-label">20% Flash Sale</span>
+                <div style="display: flex; align-items: baseline; gap: 0.45rem;">
+                  <span class="item-value-num">💎 ${saleVal.toLocaleString()}</span>
+                  <span style="text-decoration: line-through; color: #94A3B8; font-size: 0.8rem; font-weight: 700;">💎 ${origVal.toLocaleString()}</span>
+                </div>
+              </div>
+              <p style="font-size: 0.75rem; color: #818CF8; margin-top: 0.35rem; font-weight: 700;">View item page &rarr;</p>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function applyCatalogFilters() {
+      const searchVal = (document.getElementById('catalog-search-input')?.value || '').trim().toLowerCase();
+      let filtered = allItems;
+
+      if (currentCategoryFilter !== 'all' && currentCategoryFilter) {
+        filtered = filtered.filter(i => normalizeCategory(i.category) === currentCategoryFilter);
+      }
+
+      if (searchVal) {
+        filtered = filtered.filter(i => 
+          (i.name && i.name.toLowerCase().includes(searchVal)) ||
+          (i.category && i.category.toLowerCase().includes(searchVal)) ||
+          (i.rarity && i.rarity.toLowerCase().includes(searchVal)) ||
+          (i.origin && i.origin.toLowerCase().includes(searchVal))
+        );
+      }
+
+      renderItems(filtered);
+    }
+
+    function filterItems(category, updateUrl = true) {
+      const normTarget = normalizeCategory(category);
+      currentCategoryFilter = normTarget || 'all';
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const btnText = btn.textContent.toLowerCase();
+        const btnNorm = normalizeCategory(btnText);
+        const isActive = (normTarget === 'all' && (btnText.includes('all') || btnNorm === 'all')) || (btnNorm === normTarget);
+        btn.classList.toggle("active", isActive);
+      });
+
+      applyCatalogFilters();
+
+      if (updateUrl) {
+        const slug = getCategorySlug(normTarget);
+        const newPath = slug ? `/items/${slug}` : '/items';
+        if (window.location.pathname !== newPath) {
+          const displayLabel = normTarget === 'all' ? 'All Items' : (normTarget.charAt(0).toUpperCase() + normTarget.slice(1) + 's');
+          const pageTitle = normTarget === 'all'
+            ? 'All Anime & Roblox Loot Items | Anime Loot Hub'
+            : `${displayLabel} - Anime & Roblox Loot Items | Anime Loot Hub`;
+          window.history.pushState({ category: normTarget }, pageTitle, newPath);
+          document.title = pageTitle;
+        }
+      }
+    }
+
+    // Modal logic
+    function initPostItemModal() {
+      const modal = document.getElementById("modal-post-item");
+      const btnOpen = document.getElementById("btn-open-post-item");
+      const btnClose = document.getElementById("btn-close-post-modal");
+      const btnCancel = document.getElementById("btn-cancel-post-modal");
+      const fileInput = document.getElementById("file-post-item");
+      const urlInput = document.getElementById("post-image-url");
+      const previewContainer = document.getElementById("post-preview-container");
+      const promptContainer = document.getElementById("post-upload-prompt");
+      const previewImg = document.getElementById("post-image-preview");
+      const form = document.getElementById("form-post-item");
+      const toast = document.getElementById("post-item-toast");
+      const submitBtn = document.getElementById("btn-submit-post-item");
+
+      if (!modal) return;
+
+      const openModal = () => {
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+      };
+
+      const closeModal = () => {
+        modal.classList.remove("active");
+        document.body.style.overflow = "";
+        form?.reset();
+        if (previewContainer) previewContainer.style.display = "none";
+        if (promptContainer) promptContainer.style.display = "flex";
+        if (toast) toast.style.display = "none";
+      };
+
+      btnOpen?.addEventListener("click", openModal);
+      btnClose?.addEventListener("click", closeModal);
+      btnCancel?.addEventListener("click", closeModal);
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      fileInput?.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            if (previewImg) previewImg.src = event.target.result;
+            if (previewContainer) previewContainer.style.display = "block";
+            if (promptContainer) promptContainer.style.display = "none";
+            if (urlInput) urlInput.value = "";
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      urlInput?.addEventListener("input", (e) => {
+        const url = e.target.value.trim();
+        if (url) {
+          if (previewImg) previewImg.src = url;
+          if (previewContainer) previewContainer.style.display = "block";
+          if (promptContainer) promptContainer.style.display = "none";
+        }
+      });
+
+      form?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const userRaw = localStorage.getItem("anime_loot_current_user");
+        const user = userRaw ? JSON.parse(userRaw) : null;
+        if (!user || !user.email) {
+          alert("Please sign in first to list an item.");
+          window.location.href = "/login.html";
+          return;
+        }
+
+        const name = document.getElementById("post-item-name")?.value.trim();
+        const value = Number(document.getElementById("post-item-value")?.value) || 0;
+        const category = document.getElementById("post-item-category")?.value || "Pet";
+        const rarity = document.getElementById("post-item-rarity")?.value || "Prismatic";
+        const demand = document.getElementById("post-item-demand")?.value || "10/10";
+        const trend = document.getElementById("post-item-trend")?.value || "Rising";
+        const origin = document.getElementById("post-item-origin")?.value.trim() || "";
+
+        let imageUrl = urlInput?.value.trim() || "";
+        const file = fileInput?.files[0];
+
+        if (!imageUrl && !file) {
+          alert("Please upload an image or provide an image URL.");
+          return;
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Uploading & Posting...";
+        }
+
+        try {
+          if (file) {
+            const formData = new FormData();
+            formData.append("image", file);
+            formData.append("uploaderEmail", user.email);
+
+            const uploadRes = await fetch("/api/upload", {
+              method: "POST",
+              body: formData
+            });
+            const uploadData = await uploadRes.json();
+            if (uploadRes.ok && uploadData.url) {
+              imageUrl = uploadData.url;
+            } else {
+              throw new Error(uploadData.error || "Image upload failed");
+            }
+          }
+
+          const res = await fetch("/api/items", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name,
+              value,
+              category,
+              rarity,
+              demand,
+              trend,
+              origin,
+              image: imageUrl,
+              creatorEmail: user.email,
+              creatorName: user.name || "Community Trader",
+              creatorAvatar: user.picture || ""
+            })
+          });
+
+          const data = await res.json();
+          if (res.ok && data.success) {
+            if (toast) {
+              toast.style.display = "block";
+              toast.style.background = "rgba(16, 185, 129, 0.2)";
+              toast.style.color = "#34D399";
+              toast.style.border = "1px solid #10B981";
+              toast.textContent = "🎉 Item posted successfully!";
+            }
+            setTimeout(() => {
+              closeModal();
+              fetchItems();
+            }, 1200);
+          } else {
+            throw new Error(data.error || "Failed to post item");
+          }
+        } catch (err) {
+          if (toast) {
+            toast.style.display = "block";
+            toast.style.background = "rgba(239, 68, 68, 0.2)";
+            toast.style.color = "#F87171";
+            toast.style.border = "1px solid #EF4444";
+            toast.textContent = "❌ " + err.message;
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Post Item Now →";
+          }
+        }
+      });
+    }
+
+    // Auth state check for navbar (Matching index.html exactly)
+    function logoutUser() {
+      localStorage.removeItem("anime_loot_auth_token");
+      localStorage.removeItem("anime_loot_current_user");
+      window.location.reload();
+    }
+
+    function checkUserSession() {
+      const authArea = document.getElementById("home-auth-area");
+      const rawUser = localStorage.getItem("anime_loot_current_user");
+
+      if (rawUser) {
+        try {
+          const user = JSON.parse(rawUser);
+          const role = (user.role || "user").toLowerCase();
+          const isStaff = role === 'admin' || role === 'moderator';
+
+          // Show Dashboard pill in navbar island for Admin & Moderator
+          const navDashboard = document.getElementById("nav-dashboard");
+          if (navDashboard) {
+            navDashboard.style.display = isStaff ? 'inline-flex' : 'none';
+          }
+
+          const displayName = escapeHtml(user.fullName || user.name || (user.email ? user.email.split('@')[0] : 'User'));
+          const initial = displayName.charAt(0).toUpperCase() || 'U';
+
+          authArea.innerHTML = `
+            <div style="position: relative;">
+              <!-- User Info Badge (Clickable) -->
+              <div id="btn-user-profile-badge" 
+                   role="button" 
+                   tabindex="0" 
+                   aria-haspopup="true" 
+                   aria-expanded="false" 
+                   title="Click to view profile & trading stats"
+                   style="display: flex; align-items: center; gap: 0.55rem; cursor: pointer; padding: 0.25rem 0.6rem; border-radius: 999px; transition: all 0.15s ease; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1);">
+                <span style="width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%); display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.95rem; color: #060810; box-shadow: 0 0 10px rgba(0, 210, 255, 0.45); flex-shrink: 0;">
+                  ${initial}
+                </span>
+                <span style="font-weight: 800; font-size: 0.925rem; color: #FFFFFF; letter-spacing: -0.01em;">${displayName}</span>
+                <span class="role-pill ${role} header-role-pill">${role.toUpperCase()}</span>
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#94A3B8" stroke-width="2.5" style="margin-left: 1px; transition: transform 0.2s;"><path d="M6 9l6 6 6-6"></path></svg>
+              </div>
+
+              <!-- Profile & Stats Dropdown Card -->
+              <div id="user-profile-dropdown-card" 
+                   style="display: none; position: absolute; top: calc(100% + 10px); right: 0; width: 320px; background: #0B0F19; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85), 0 0 25px rgba(0, 210, 255, 0.2); backdrop-filter: blur(24px); padding: 1.25rem; z-index: 1000; box-sizing: border-box; text-align: left;">
+                
+                <!-- User Header Info -->
+                <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.85rem;">
+                  <span style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%); display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.3rem; color: #060810; box-shadow: 0 0 14px rgba(0, 210, 255, 0.5); flex-shrink: 0;">
+                    ${initial}
+                  </span>
+                  <div style="min-width: 0; flex: 1;">
+                    <div style="font-weight: 800; font-size: 1rem; color: #FFFFFF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                      ${displayName}
+                    </div>
+                    <div style="font-size: 0.785rem; color: #94A3B8; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                      ${escapeHtml(user.email || '')}
+                    </div>
+                    <span class="role-pill ${role} header-role-pill" style="margin-top: 4px; display: inline-block;">${role.toUpperCase()}</span>
+                  </div>
+                </div>
+
+                <div style="height: 1px; background: rgba(255, 255, 255, 0.08); margin: 0.85rem 0;"></div>
+
+                ${(role === 'admin' || role === 'moderator') ? `
+                  <a href="/dashboard/item-manager" style="display: flex; align-items: center; justify-content: center; gap: 0.4rem; width: 100%; box-sizing: border-box; text-align: center; background: linear-gradient(135deg, rgba(139, 92, 246, 0.25) 0%, rgba(99, 102, 241, 0.2) 100%); border: 1px solid rgba(167, 139, 250, 0.4); border-radius: 8px; padding: 0.55rem; color: #E0E7FF; font-size: 0.825rem; font-weight: 700; text-decoration: none; margin-bottom: 0.5rem;">
+                    <span>⚙️</span> Management Dashboard &rarr;
+                  </a>
+                ` : ''}
+                <a href="/trade" style="display: flex; align-items: center; justify-content: center; gap: 0.4rem; width: 100%; box-sizing: border-box; text-align: center; background: #131927; border: 1px solid #1E293B; border-radius: 8px; padding: 0.55rem; color: #93C5FD; font-size: 0.825rem; font-weight: 700; text-decoration: none; margin-bottom: 0.5rem;">
+                  <span>🔄</span> Live Trading Floor &rarr;
+                </a>
+                <button type="button" onclick="logoutUser()" class="btn-logout" style="width: 100%; padding: 0.55rem; font-size: 0.825rem; margin-top: 0;">Logout</button>
+              </div>
+            </div>
+            <button type="button" onclick="logoutUser()" class="btn-logout header-btn">Logout</button>
+          `;
+
+          const badgeTrigger = document.getElementById("btn-user-profile-badge");
+          const dropdownCard = document.getElementById("user-profile-dropdown-card");
+
+          if (badgeTrigger && dropdownCard) {
+            badgeTrigger.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const isOpen = dropdownCard.style.display === "block";
+              dropdownCard.style.display = isOpen ? "none" : "block";
+            });
+
+            document.addEventListener("click", (e) => {
+              if (!dropdownCard.contains(e.target) && !badgeTrigger.contains(e.target)) {
+                dropdownCard.style.display = "none";
+              }
+            });
+          }
+        } catch (e) {
+          console.warn("Session parse error:", e);
+        }
+      }
+    }
+
+    // Listen for browser Back/Forward navigation
+    window.addEventListener('popstate', () => {
+      const cat = getCategoryFromUrl();
+      filterItems(cat, false);
+    });
+
+    // Search input listener
+    document.getElementById("catalog-search-input")?.addEventListener("input", applyCatalogFilters);
+
+    // Initial load
+    document.addEventListener("DOMContentLoaded", () => {
+      checkUserSession();
+      const initialCat = getCategoryFromUrl();
+      filterItems(initialCat, false);
+      fetchItems();
+      initPostItemModal();
+    });
+  </script>
+</body>
+</html>

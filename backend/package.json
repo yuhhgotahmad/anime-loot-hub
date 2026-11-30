@@ -1,0 +1,20 @@
+{
+  "name": "anime-loot-hub-backend",
+  "version": "1.0.0",
+  "description": "Express.js MVC Backend for Anime Loot Hub MERN stack",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.3.1",
+    "express": "^4.21.2",
+    "mongoose": "^9.11.4",
+    "ws": "^8.22.2"
+  }
+}

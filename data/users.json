@@ -1,0 +1,347 @@
+[
+  {
+    "fullName": "Anime Loot Master",
+    "email": "otaku@animeloothub.com",
+    "password": "AnimeLoot@2026",
+    "createdAt": "2026-11-02T15:00:00.000Z"
+  },
+  {
+    "fullName": "Ahmd jutt",
+    "email": "ahmii99@gmail.com",
+    "password": "ahmii104109",
+    "createdAt": "2026-11-02T16:05:54.005Z"
+  },
+  {
+    "fullName": "f2r v45vt45t",
+    "email": "bloxlux5504@gmail.com",
+    "password": "$2b$10$WAUWg6VEIz1x0Trc/XtnwuCB.PwDZ1h5bkpPYQ5WVLm7RJpPdhqY2",
+    "createdAt": "2026-11-02T16:12:47.101Z"
+  },
+  {
+    "fullName": "AHMIII",
+    "email": "ahmiixjutt001@gmail.com",
+    "password": "$2b$10$0lf5vOgqpufndoGIKQ9oKeOoQN3UDcqrjQWNX9JaQmKIcRt5QMwHW",
+    "createdAt": "2026-11-02T17:22:05.164Z"
+  },
+  {
+    "fullName": "M.Ahmad",
+    "email": "bloxlux04ff@gmail.com",
+    "password": "$2b$10$eEu7/zFukr/MsBhi0iJlxuEyqkC.8T17crTVs6YegsElemwvXnOau",
+    "createdAt": "2026-11-02T18:22:53.200Z"
+  },
+  {
+    "fullName": "M.Ahmad",
+    "email": "bloxlux001@gmail.com",
+    "password": "$2b$10$lyNd/VEtcwhCQqHV0ce0t.FpcjlT8oivHGG5fOuaW2u42h33wWeRK",
+    "role": "user",
+    "createdAt": "2026-11-02T18:51:15.982Z"
+  },
+  {
+    "fullName": "M.Ahmad",
+    "email": "bloxlux007@gmail.com",
+    "password": "$2b$10$NMmOCNLcYumh44k/zAZbg.uSIOkufY.OOqCddGS7PUoGe16P951dy",
+    "role": "user",
+    "createdAt": "2026-11-02T19:38:46.850Z"
+  },
+  {
+    "fullName": "M.Ahmad",
+    "email": "bloxlux0001@gmail.com",
+    "password": "$2b$10$ho.exyzS221Oh1tUoeGiSu.5ITz3T7cK0F0A7vuGJl4Y/uHOIinRG",
+    "role": "user",
+    "createdAt": "2026-11-03T12:51:49.014Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1793869735247@example.com",
+    "password": "$2b$10$ygDXeKAS3ftQpnSGxhn8puYX9mbclyfwE66DE/TSyvrSN0Pb/1gWS",
+    "role": "user",
+    "createdAt": "2026-11-05T09:08:55.413Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1793869809283@example.com",
+    "password": "$2b$10$1u8ShnXnnubdt6PqmciDGuNVSryYUTH1LOmOO/nbAzPSKDY9nveN6",
+    "role": "user",
+    "createdAt": "2026-11-05T09:10:09.420Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1793869825702@example.com",
+    "password": "$2b$10$dPJe8fMK6KHyEolWgvvhtuu9b1SCDEJybSqOpdszpHcC5F2a9rk5W",
+    "role": "user",
+    "createdAt": "2026-11-05T09:10:25.840Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1793875336381@example.com",
+    "password": "$2b$10$1DkMeS6tEog39njrNCci6.mhZnZtZTjONhZFr93MjY16kcTZ8/W9S",
+    "role": "user",
+    "createdAt": "2026-11-05T10:42:16.544Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794225491729@example.com",
+    "password": "$2b$10$83LWAERvkLJsBmZMryHxvOaJKBt.sScr5a12IQSNA.ZLc1H9qwmvi",
+    "role": "user",
+    "createdAt": "2026-11-09T11:58:11.864Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794225649445@example.com",
+    "password": "$2b$10$ieM8Epta77.z/a2I3NtmaumoeaJnml6TTqoq13PUbFn/CDQkBcs52",
+    "role": "user",
+    "createdAt": "2026-11-09T12:00:49.566Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794226113050@example.com",
+    "password": "$2b$10$stGXgyaPlCp8u6hoEi/FjeMvP1AM14Ib.jy3v1.TDiloxDLMCAy3O",
+    "role": "user",
+    "createdAt": "2026-11-09T12:08:33.169Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794227895191@example.com",
+    "password": "$2b$10$UfgZs8fL8Fj0iL7R5rC6veHF/cVLQo2vJkrketqvXOJK8Rr7A2OxW",
+    "role": "user",
+    "createdAt": "2026-11-09T12:38:15.304Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794307528978@example.com",
+    "password": "$2b$10$0FXiErC6ecNLMyt3E35Wi.KZjSc89YFuFOifzt3BGq86gKR7mSiUW",
+    "role": "user",
+    "createdAt": "2026-11-10T10:45:29.122Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794309417735@example.com",
+    "password": "$2b$10$yaoHWhu8EJCj98JAf3sbf.0JAZl5Zp9Q7WYFu0yODJh9XQVRgFtQe",
+    "role": "user",
+    "createdAt": "2026-11-10T11:16:57.858Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794310512078@example.com",
+    "password": "$2b$10$acqoLtzQKXrJAfzP3tEpb.MVykvJBrMGPvAudlgqnK2x5PYUln5A6",
+    "role": "user",
+    "createdAt": "2026-11-10T11:35:12.226Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794311361434@example.com",
+    "password": "$2b$10$5K2iwwcv3bK4pr.34kTJHeTDfbEd8OTbsuDDk/jNAtL4cD14lhxIG",
+    "role": "user",
+    "createdAt": "2026-11-10T11:49:21.575Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794311857501@example.com",
+    "password": "$2b$10$q8mGwVe2fWgtpDIS4KYxu.WVwfEIwz2fzWnDgW16I/YdskwEg5/Zi",
+    "role": "user",
+    "createdAt": "2026-11-10T11:57:37.624Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794384581801@example.com",
+    "password": "$2b$10$wOh/fdcLrsyhvb..JwYGceDt8Xh58tb0M4CHn1VZBI4NQjo5k.VBi",
+    "role": "user",
+    "createdAt": "2026-11-11T08:09:42.037Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794385021709@example.com",
+    "password": "$2b$10$vrGjbkhxm0bk7XhJxuVfFOnkUy/vHyfIg/WHmI/uwSGYfW0v11g/C",
+    "role": "user",
+    "createdAt": "2026-11-11T08:17:01.855Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794393579840@example.com",
+    "password": "$2b$10$scgx8yidaRJmYcQs7OjP3.GgbQZ737RcRUzl7QDqrA6rzGhHb.CfG",
+    "role": "user",
+    "createdAt": "2026-11-11T10:39:40.221Z"
+  },
+  {
+    "fullName": "Blox Trader",
+    "email": "trader_1794393728279@example.com",
+    "password": "$2b$10$HNQSirkXJdwXkqXIT3L2sOPprBczDr.FP2pFtvGkrFzGwUo56kmO2",
+    "role": "user",
+    "createdAt": "2026-11-11T10:42:08.425Z"
+  },
+  {
+    "fullName": "Blox Trader",
+    "email": "trader_1794393819037@example.com",
+    "password": "$2b$10$/H0kItjWenYuRHU7xUqkKejor/l/TLr2rgQayrqn/6Vd.qs..VqV2",
+    "role": "user",
+    "createdAt": "2026-11-11T10:43:39.207Z"
+  },
+  {
+    "fullName": "Blox Trader",
+    "email": "trader_1794393874864@example.com",
+    "password": "$2b$10$D3CnKf8PbAKTiAJe71U9derSAurrUuQSu0z9i/036Fc/B0zhyydca",
+    "role": "user",
+    "createdAt": "2026-11-11T10:44:35.036Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794393881914@example.com",
+    "password": "$2b$10$mh8USYUWtWfyRHLOhCRll.EMfpMxnCT1msXhhYqGXELl8aYv9j3pe",
+    "role": "user",
+    "createdAt": "2026-11-11T10:44:42.108Z"
+  },
+  {
+    "fullName": "Blox Trader",
+    "email": "trader_1794394021839@example.com",
+    "password": "$2b$10$W0X4yojv5DJHiI1W8ASZp.AVbVXQ8QuoQapkeT.t5an6.Ou5V7hrG",
+    "role": "user",
+    "createdAt": "2026-11-11T10:47:01.988Z"
+  },
+  {
+    "fullName": "Blox Trader",
+    "email": "trader_1794394236827@example.com",
+    "password": "$2b$10$Rp9E8sPzQelLDHuNI.ja..QpnTWZ380faCcwjme55Zkg44wwS9dXW",
+    "role": "user",
+    "createdAt": "2026-11-11T10:50:36.973Z"
+  },
+  {
+    "fullName": "Blox Trader",
+    "email": "trader_1794396619533@example.com",
+    "password": "$2b$10$vUXA3vfn7kzueCGLbwS4geh1dvduZUhChwMrDABOK4ZqqZ/nloIY.",
+    "role": "user",
+    "createdAt": "2026-11-11T11:30:19.645Z"
+  },
+  {
+    "fullName": "Blox Trader",
+    "email": "trader_1794397456850@example.com",
+    "password": "$2b$10$APO42lpiLwCpoZDBEm25r.hEzjFYzFzhMhz2qiuLBAPbULIBkqyMS",
+    "role": "user",
+    "createdAt": "2026-11-11T11:44:16.950Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794397466890@example.com",
+    "password": "$2b$10$NeVkYfEGZUTV6RuCVkVJ9uZGW8ab698C267ImGZizbNVgBqoKP0Dy",
+    "role": "user",
+    "createdAt": "2026-11-11T11:44:27.015Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794397481138@example.com",
+    "password": "$2b$10$fdE.9wjMUYUjR5X1lS677uGUXR4VxuVunL8merVyOGsH/Rl9r4/46",
+    "role": "user",
+    "createdAt": "2026-11-11T11:44:41.264Z"
+  },
+  {
+    "fullName": "Blox Trader",
+    "email": "trader_1794397634536@example.com",
+    "password": "$2b$10$.kFcq4CmY3lqSKCVKMSCLeWVIva5we9920c.HRMPZM1Q1HynN/9UG",
+    "role": "user",
+    "createdAt": "2026-11-11T11:47:14.661Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794398485739@example.com",
+    "password": "$2b$10$VWCSl6mbGD7QQ5n3/NUPE.CEi8ZZx05uipXbIdXi8dWJ42d7CJq/K",
+    "role": "user",
+    "createdAt": "2026-11-11T12:01:25.867Z"
+  },
+  {
+    "fullName": "Blox Trader",
+    "email": "trader_1794398501373@example.com",
+    "password": "$2b$10$NNo5aPfz0fZ99n9kuVvS.ONfvcFcjFfSktgJv9lmaco600N9cmpkW",
+    "role": "user",
+    "createdAt": "2026-11-11T12:01:41.478Z"
+  },
+  {
+    "fullName": "Blox Trader",
+    "email": "trader_1794398791832@example.com",
+    "password": "$2b$10$Uhfrs7SwhoiOG2ppgKTkEeFrQKC.n1RBaBsTAbXtq9CRQslzIGLOa",
+    "role": "user",
+    "createdAt": "2026-11-11T12:06:31.935Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794398812993@example.com",
+    "password": "$2b$10$OLFbQTgFZQQp2U1NY9cgfO5.M8lqi.KLfl/OL2kSxsr7WcUrz/MEm",
+    "role": "user",
+    "createdAt": "2026-11-11T12:06:53.116Z"
+  },
+  {
+    "fullName": "Blox Trader",
+    "email": "trader_1794399434884@example.com",
+    "password": "$2b$10$.AvJ8DXPi9Vnflwyl5c63O6zhlWQ9R9GJxn4ss2fDpZE.6VyiWryW",
+    "role": "user",
+    "createdAt": "2026-11-11T12:17:14.991Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794399442177@example.com",
+    "password": "$2b$10$288ko5J6ITbkfMhu8L/6.e3QWfAbOGRnp/l69jBG4HgCsU1QUcdDy",
+    "role": "user",
+    "createdAt": "2026-11-11T12:17:22.309Z"
+  },
+  {
+    "fullName": "Blox Trader",
+    "email": "trader_1794478750216@example.com",
+    "password": "$2b$10$CQpM1tmSkozVfaMV4NWJbuxTiYgA/s5sf9Jp0PVLJxQ6HND3H5VwO",
+    "role": "user",
+    "createdAt": "2026-11-12T10:19:10.339Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794478759273@example.com",
+    "password": "$2b$10$EhKrTMCEnSnH0DXr1XsLYOeYQ4lfOAtt7a4sDa4HHOK7hu/itYpYO",
+    "role": "user",
+    "createdAt": "2026-11-12T10:19:19.394Z"
+  },
+  {
+    "fullName": "muzamil",
+    "email": "muzamil@gmail.com",
+    "password": "$2b$10$v5/ulN6ZzJfonlQ1ShQEnuRHUJEzbArDDI/.bV1FJF8UAU.AwzdU2",
+    "role": "user",
+    "createdAt": "2026-11-12T10:27:57.848Z"
+  },
+  {
+    "fullName": "Audit Trader",
+    "email": "audit_trader_1794480577759@example.com",
+    "password": "$2b$10$44pIO.HHUruaBOlMQPmAF.IOoH1lOF/zA1g5ygdGsgPW.wwDsAyFq",
+    "role": "user",
+    "createdAt": "2026-11-12T10:49:37.868Z"
+  },
+  {
+    "fullName": "Audit Trader",
+    "email": "audit_trader_1794480667537@example.com",
+    "password": "$2b$10$kZI.tI2GpFXR0jj4gFNdG.t4PoOG6/HPXah5FzEVOpnTOBh8i9j7i",
+    "role": "user",
+    "createdAt": "2026-11-12T10:51:07.657Z"
+  },
+  {
+    "fullName": "Blox Trader",
+    "email": "trader_1794480680744@example.com",
+    "password": "$2b$10$hrI4JJjjva54umlhdOs.pu/NwBma7xk2vQoNsdLe4AfNMoJo92P9e",
+    "role": "user",
+    "createdAt": "2026-11-12T10:51:20.845Z"
+  },
+  {
+    "fullName": "Endpoint Tester",
+    "email": "test_endpoint_1794480691451@example.com",
+    "password": "$2b$10$9bj6cdAFCwqM/CUYZKSuqOCrdbJsS715KSOHN8n0BQhuqUfgj2zLa",
+    "role": "user",
+    "createdAt": "2026-11-12T10:51:31.598Z"
+  },
+  {
+    "fullName": "Regular Trader",
+    "email": "regular_trader@example.com",
+    "password": "$2b$10$CTQPRA1hx9Kd4tm9VS07WOnI0eFXLtbGm9k6gRT/JEQPgXrp3gyuW",
+    "role": "user",
+    "createdAt": "2026-11-12T11:44:04.079Z"
+  },
+  {
+    "fullName": "Wolf X",
+    "email": "bloxlux0011@gmail.com",
+    "password": "$2b$10$prlUtdN4XM0MAE1X/vWenuJSoOXINQVglG55nhBtYS1Qo0WWciTjW",
+    "role": "user",
+    "createdAt": "2026-11-13T11:44:01.881Z"
+  }
+]

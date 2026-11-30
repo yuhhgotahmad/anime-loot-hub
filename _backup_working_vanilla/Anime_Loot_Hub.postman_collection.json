@@ -1,0 +1,353 @@
+{
+  "info": {
+    "_postman_id": "anime-loot-hub-api-collection-v3",
+    "name": "Anime Loot Hub - Complete API Collection (Items, Trades & Auth)",
+    "description": "Comprehensive Postman API Collection for Anime Loot Hub with Items CRUD, User Submissions, Cloudinary Upload, Trades, and Google Auth.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "userEmail",
+      "value": "bloxlux04@gmail.com",
+      "type": "string"
+    },
+    {
+      "key": "adminEmail",
+      "value": "scripts464@gmail.com",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Items API (User Submissions & Catalog)",
+      "item": [
+        {
+          "name": "Add Item - User Submission (Goes to Pending Review)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Solar Eclipse Greatsword\",\n  \"value\": 145000,\n  \"category\": \"Weapon\",\n  \"rarity\": \"Mythic\",\n  \"demand\": \"Extreme\",\n  \"image\": \"https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400\",\n  \"submittedByEmail\": \"bloxlux04@gmail.com\",\n  \"createdBy\": \"Wolf X\",\n  \"requesterRole\": \"user\",\n  \"origin\": \"Community Drop\",\n  \"trend\": \"Rising\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "items"]
+            },
+            "description": "User adds an item. Auto-uploads image to Cloudinary, sets status to 'pending', and queues it for Admin/Moderator approval."
+          }
+        },
+        {
+          "name": "Add Item - Admin Submission (Auto-Approved)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Prismatic Void Dragon\",\n  \"value\": 250000,\n  \"category\": \"Pet\",\n  \"rarity\": \"Prismatic\",\n  \"demand\": \"10/10\",\n  \"image\": \"https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400\",\n  \"submittedByEmail\": \"scripts464@gmail.com\",\n  \"createdBy\": \"Scripts Admin\",\n  \"requesterRole\": \"admin\",\n  \"origin\": \"Developer Exclusive\",\n  \"trend\": \"Skyrocketing\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "items"]
+            },
+            "description": "Admin or Moderator adds an item. Automatically approved and published directly to the live store."
+          }
+        },
+        {
+          "name": "Get Approved Catalog Items (Live Store)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/items?status=approved",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "items"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "approved"
+                }
+              ]
+            },
+            "description": "Retrieves only approved items shown in the Live Loot Catalog."
+          }
+        },
+        {
+          "name": "Get Pending Items (Review Queue)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/items/pending",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "items", "pending"]
+            },
+            "description": "Fetches all pending items submitted by users awaiting Admin/Mod review."
+          }
+        },
+        {
+          "name": "Get Item By Slug or ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/items/void-lightning-greatsword",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "items", "void-lightning-greatsword"]
+            },
+            "description": "Fetches details of an item by name slug or MongoDB ObjectId."
+          }
+        },
+        {
+          "name": "Approve Pending Item (Admin / Mod)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requesterRole\": \"admin\",\n  \"requesterEmail\": \"scripts464@gmail.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/items/6af6e6a955703967efc2c166/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "items", "6af6e6a955703967efc2c166", "approve"]
+            },
+            "description": "Approves a pending item by its MongoDB _id and publishes it to the catalog."
+          }
+        },
+        {
+          "name": "Reject Pending Item (Admin / Mod)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requesterRole\": \"admin\",\n  \"requesterEmail\": \"scripts464@gmail.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/items/6af6e6a955703967efc2c166/reject",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "items", "6af6e6a955703967efc2c166", "reject"]
+            },
+            "description": "Rejects a pending item submission."
+          }
+        },
+        {
+          "name": "Delete Item (Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requesterRole\": \"admin\",\n  \"requesterEmail\": \"scripts464@gmail.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/items/ITEM_ID_HERE",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "items", "ITEM_ID_HERE"]
+            },
+            "description": "Permanently deletes an item from the MongoDB database."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Trades API",
+      "item": [
+        {
+          "name": "Create Trade Offer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userEmail\": \"bloxlux04@gmail.com\",\n  \"giveItemIds\": [\n    \"6ae9dc6a7a880d280b3074f6\"\n  ],\n  \"wantItemIds\": [\n    \"6ae8c973b58ebef66864bd2e\"\n  ],\n  \"note\": \"Trading Void Greatsword for Celestial Crown Halo!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/trades",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "trades"]
+            }
+          }
+        },
+        {
+          "name": "Get Live Trading Floor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/trades?status=active",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "trades"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "active"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Google Auth & Users API",
+      "item": [
+        {
+          "name": "1. Google Auth - Login User (Wolf X)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"bloxlux04@gmail.com\",\n  \"fullName\": \"Wolf X\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/google",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "google"]
+            },
+            "description": "Authenticates bloxlux04@gmail.com with Google Auth and returns standard JWT Token starting with 'ey...'."
+          }
+        },
+        {
+          "name": "2. Google Auth - Login Admin (Scripts Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"scripts464@gmail.com\",\n  \"fullName\": \"Scripts Admin\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/google",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "google"]
+            },
+            "description": "Authenticates scripts464@gmail.com with Admin privileges and returns admin JWT Token starting with 'ey...'."
+          }
+        },
+        {
+          "name": "3. Google Auth - One-Click Auto-Register & Login Any New User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newgamer2026@gmail.com\",\n  \"fullName\": \"Shadow Hunter\",\n  \"picture\": \"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/google",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "google"]
+            },
+            "description": "Auto-creates new user in MongoDB and issues genuine Google JWT Token starting with 'ey...'."
+          }
+        },
+        {
+          "name": "4. Google Auth - GET Session & Token (Query)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/google?email=bloxlux04@gmail.com",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "google"],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "bloxlux04@gmail.com"
+                }
+              ]
+            },
+            "description": "Quick GET session verification returning standard JWT token starting with 'ey...'."
+          }
+        },
+        {
+          "name": "5. Get User Profile & Trading Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/profile?email=bloxlux04@gmail.com",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "profile"],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "bloxlux04@gmail.com"
+                }
+              ]
+            },
+            "description": "Returns user's Gmail, active status, trades count, and items count."
+          }
+        },
+        {
+          "name": "6. Get All Registered Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "users"]
+            },
+            "description": "Lists all users from MongoDB user_crud_db.users."
+          }
+        }
+      ]
+    }
+  ]
+}

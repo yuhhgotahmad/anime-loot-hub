@@ -1,0 +1,218 @@
+[
+  {
+    "_id": {
+      "$oid": "6ae8c973b58ebef66864bd2c"
+    },
+    "name": "Shadow Phoenix Pet",
+    "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400&auto=format&fit=crop&q=80",
+    "value": {
+      "$numberInt": "85000"
+    },
+    "category": "Pet",
+    "rarity": "Mythic",
+    "demand": "Extreme",
+    "createdBy": "Admin",
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793640819491"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793651282279"
+      }
+    },
+    "cartCount": {
+      "$numberInt": "1"
+    },
+    "inCartOf": [
+      "bloxlux007@gmail.com"
+    ],
+    "status": "pending"
+  },
+  {
+    "_id": {
+      "$oid": "6ae8c973b58ebef66864bd2d"
+    },
+    "name": "Demon Slayer Katana",
+    "image": "https://images.unsplash.com/photo-1589241062272-c0a000072dfa?w=600",
+    "value": {
+      "$numberInt": "45000"
+    },
+    "category": "Weapon",
+    "rarity": "Legendary",
+    "demand": "High",
+    "createdBy": "Admin",
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793640819492"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794047989824"
+      }
+    },
+    "cartCount": {
+      "$numberInt": "8"
+    },
+    "inCartOf": [
+      "testuser@gmail.com",
+      "bloxlux001@gmail.com",
+      "juttisbrand123456789@gmail.com"
+    ],
+    "status": "approved",
+    "purchasedCount": {
+      "$numberInt": "1"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8c973b58ebef66864bd2e"
+    },
+    "name": "Celestial Crown Halo",
+    "image": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400&auto=format&fit=crop&q=80",
+    "value": {
+      "$numberInt": "120000"
+    },
+    "category": "Relic",
+    "rarity": "Mythic",
+    "demand": "Extreme",
+    "createdBy": "Admin",
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793640819492"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793648575982"
+      }
+    },
+    "cartCount": {
+      "$numberInt": "2"
+    },
+    "inCartOf": [
+      "bloxlux007@gmail.com"
+    ],
+    "purchasedCount": {
+      "$numberInt": "18"
+    },
+    "status": "approved"
+  },
+  {
+    "_id": {
+      "$oid": "6ae9d936fe868e680b3f07e0"
+    },
+    "name": "Kitsune Fox",
+    "image": "https://images.unsplash.com/photo-1516934024742-b461fba47600?w=600",
+    "value": {
+      "$numberInt": "250"
+    },
+    "category": "Pet",
+    "rarity": "Prismatic",
+    "demand": "10/10",
+    "origin": "Mythic Event Drop",
+    "trend": "Rising",
+    "age": "1 days",
+    "weight": "N/A",
+    "cartCount": {
+      "$numberInt": "0"
+    },
+    "inCartOf": [],
+    "purchasedCount": {
+      "$numberInt": "0"
+    },
+    "createdBy": "Community Trader",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793710390158"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793710390158"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "status": "approved"
+  },
+  {
+    "_id": {
+      "$oid": "6ae9dc6a7a880d280b3074f6"
+    },
+    "name": "Void Lightning Greatsword",
+    "image": "/weapon_void_greatsword.png",
+    "value": {
+      "$numberInt": "95000"
+    },
+    "category": "Weapon",
+    "rarity": "Prismatic",
+    "demand": "10/10",
+    "origin": "Storm Raid Boss",
+    "trend": "Rising",
+    "age": "1 days",
+    "weight": "6.8 kg",
+    "cartCount": {
+      "$numberInt": "0"
+    },
+    "inCartOf": [],
+    "purchasedCount": {
+      "$numberInt": "0"
+    },
+    "createdBy": "Admin",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793711210917"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793711210917"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "status": "approved"
+  },
+  {
+    "_id": {
+      "$oid": "6af1b98abc8067fa8ace7416"
+    },
+    "name": "Sufyan Don",
+    "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400",
+    "value": {
+      "$numberInt": "150000"
+    },
+    "category": "Weapon",
+    "rarity": "Mythic",
+    "demand": "Extreme",
+    "status": "pending",
+    "submittedByEmail": "ahmiimod@gmail.com",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794487901701"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794487901701"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  }
+]

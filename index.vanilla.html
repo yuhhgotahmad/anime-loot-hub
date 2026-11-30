@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anime Loot Hub | Roblox & Anime Item Values</title>
+
+  <!-- Google Identity Services (OAuth / One-Tap) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- 🛡️ Diagnostic Network Logger & Top Google Auth Priority Runner -->
+  <script>
+    (function() {
+      // 1. Global JavaScript Error Listener (Full detailed stack traces in Console)
+      window.addEventListener('error', function(event) {
+        console.error('🚨 [Client JS Error]:', {
+          message: event.message,
+          file: event.filename,
+          line: event.lineno,
+          column: event.colno,
+          stack: event.error ? event.error.stack : 'N/A'
+        });
+      });
+
+      // 2. Unhandled Promise Rejection Listener
+      window.addEventListener('unhandledrejection', function(event) {
+        console.error('🚨 [Unhandled Promise Rejection]:', {
+          reason: event.reason,
+          stack: event.reason && event.reason.stack ? event.reason.stack : 'N/A'
+        });
+      });
+
+      // 3. Network Request Interceptor for Crystal-Clear Console Logs
+      const rawFetch = window.fetch;
+      window.fetch = async function(...args) {
+        const url = typeof args[0] === 'string' ? args[0] : (args[0] && args[0].url ? args[0].url : 'unknown');
+        const options = args[1] || {};
+        const method = (options.method || 'GET').toUpperCase();
+        const start = performance.now();
+
+        console.log(`📤 [Network Request] ${method} ${url}`);
+
+        try {
+          const res = await rawFetch.apply(this, args);
+          const duration = (performance.now() - start).toFixed(1);
+
+          if (!res.ok) {
+            res.clone().text().then(bodyText => {
+              console.warn(`⚠️ [Network Error ${res.status}] ${method} ${url} (${duration}ms)\nDetails:`, bodyText);
+            }).catch(() => {});
+          } else {
+            console.log(`📥 [Network Response ${res.status}] ${method} ${url} (${duration}ms)`);
+          }
+
+          return res;
+        } catch (netErr) {
+          const duration = (performance.now() - start).toFixed(1);
+          console.error(`❌ [Network Failed] ${method} ${url} (${duration}ms):`, netErr);
+          throw netErr;
+        }
+      };
+
+      // 4. 🔥 Immediate Top-Priority Google Auth Network Request (Appears at TOP of DevTools Network Tab)
+      let activeEmail = '';
+      let activeToken = localStorage.getItem('anime_loot_auth_token') || '';
+      try {
+        const raw = localStorage.getItem('anime_loot_current_user');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.email) {
+            activeEmail = parsed.email.trim().toLowerCase();
+          }
+        }
+      } catch (e) {}
+
+      const authQuery = activeEmail
+        ? `?email=${encodeURIComponent(activeEmail)}${activeToken ? '&token=' + encodeURIComponent(activeToken) : ''}`
+        : (activeToken ? `?token=${encodeURIComponent(activeToken)}` : '');
+
+      console.log('🔐 [Google Auth] Firing top-priority Google Auth verification for:', activeEmail || 'Guest');
+      fetch('/api/auth/google' + authQuery)
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.success && data.user) {
+            console.log('✅ [Google Auth] Session active for account:', data.email, '| Role:', data.role, '| Token loaded');
+            if (data.token) localStorage.setItem('anime_loot_auth_token', data.token);
+            localStorage.setItem('anime_loot_current_user', JSON.stringify(data.user));
+          } else {
+            console.log('ℹ️ [Google Auth]:', data.message || 'No active session');
+          }
+        })
+        .catch(err => {
+          console.error('❌ [Google Auth Error]:', err);
+        });
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .brand-logo-img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.15));
+      transition: transform 0.15s ease;
+    }
+    .brand-logo-img:hover {
+      transform: scale(1.04);
+    }
+
+    /* Homepage Header */
+    .home-header {
+      background-color: rgba(9, 13, 24, 0.76);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .dash-brand {
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .dash-brand-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    #home-auth-area {
+      flex-shrink: 0;
+    }
+
+    .home-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .home-nav-link {
+      text-decoration: none;
+      font-size: 0.925rem;
+      font-weight: 700;
+      color: #94A3B8;
+      transition: color 0.15s ease;
+    }
+
+    .home-nav-link:hover {
+      color: #F8FAFC;
+    }
+
+    /* Hero Banner */
+    .hero-section {
+      text-align: center;
+      padding: 4.5rem 1.5rem 3.5rem;
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #818CF8;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      margin-bottom: 1.25rem;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 900;
+      color: #F8FAFC;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1.15rem;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-desc {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: #94A3B8;
+      max-width: 650px;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0 auto 2rem;
+      line-height: 1.55;
+    }
+
+    /* Main Container */
+    .store-container {
+      max-width: 1250px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .filter-btn {
+      background: #131927;
+      border: 1px solid #1E293B;
+      border-radius: 999px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.825rem;
+      font-weight: 700;
+      color: #94A3B8;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: #6366F1;
+      color: #FFFFFF;
+      border-color: #6366F1;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .clickable-card {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* 20% Sale Corner Badge on Cards */
+    .sale-badge-corner {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #E11D48;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(225, 29, 72, 0.4);
+      z-index: 2;
+    }
+
+    /* ==========================================
+       ROBLOX ITEM VALUE LIST MODAL STYLES (Solid Dark Luxury)
+       ========================================== */
+    .roblox-value-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #131927;
+      border: 1px solid #1E293B;
+      border-radius: 20px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+      position: relative;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      color: #F8FAFC;
+    }
+
+    .roblox-value-card::-webkit-scrollbar {
+      width: 6px;
+    }
+    .roblox-value-card::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+    }
+
+    .roblox-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .roblox-title-purple {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #C7D2FE;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .roblox-close-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #94A3B8;
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: all 0.15s ease;
+    }
+    .roblox-close-circle:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      transform: scale(1.05);
+    }
+
+    .roblox-card-top-grid {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    .roblox-image-box {
+      background: #0B0E18;
+      border: 1px solid #1E293B;
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 210px;
+    }
+
+    .roblox-image-box img {
+      max-width: 100%;
+      max-height: 190px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.5));
+    }
+
+    .roblox-specs-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      justify-content: center;
+    }
+
+    .roblox-spec-pair {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .roblox-card-top-grid .roblox-specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      row-gap: 0.55rem;
+      column-gap: 0.75rem;
+      align-content: center;
+    }
+
+    .roblox-label {
+      font-size: 0.8rem;
+      color: #94A3B8;
+      font-weight: 500;
+    }
+
+    .roblox-val-large {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .roblox-demand-green {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #22C55E;
+      line-height: 1.2;
+    }
+
+    .roblox-val-text {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #E2E8F0;
+      line-height: 1.2;
+    }
+
+    .roblox-badge-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .roblox-pill-purple {
+      background: #7C3AED;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.7rem;
+      border-radius: 9999px;
+      letter-spacing: 0.02em;
+    }
+
+    .roblox-pill-blue {
+      background: #2563EB;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.7rem;
+      border-radius: 9999px;
+      letter-spacing: 0.02em;
+    }
+
+    .roblox-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.825rem;
+    }
+
+    .roblox-meta-val {
+      color: #F8FAFC;
+      font-weight: 700;
+    }
+
+    /* Price History Section (Matches Reference Image) */
+    .roblox-history-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.25rem;
+    }
+
+    .roblox-history-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0;
+    }
+
+    .roblox-history-box {
+      background: #0B0E18;
+      border: 1px solid #1E293B;
+      border-radius: 12px;
+      height: 165px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .roblox-history-text {
+      color: #64748B;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* ==========================================
+       OLX / Daraz Add Item Upload Zone Styles
+       ========================================== */
+    .post-upload-zone {
+      border: 2px dashed #334155;
+      border-radius: 14px;
+      background: #0B0E18;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .post-upload-zone:hover {
+      border-color: #6366F1;
+      background: #131927;
+    }
+
+    /* ==========================================================================
+       Ultra-Responsive Mobile System (320px to 768px)
+       Zero Horizontal Overflow & Perfect Polish
+       ========================================================================== */
+    .header-btn {
+      padding: 0.45rem 0.85rem !important;
+      font-size: 0.825rem !important;
+      font-weight: 700 !important;
+      white-space: nowrap !important;
+    }
+
+    .header-role-pill {
+      font-size: 0.65rem !important;
+      padding: 0.15rem 0.45rem !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.05em !important;
+    }
+
+    .hero-cta {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      text-decoration: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .home-header {
+        padding: 0.75rem 1rem;
+      }
+      .home-nav-links {
+        display: none;
+      }
+      .hero-section {
+        padding: 2.75rem 1rem 2rem;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      .hero-title {
+        font-size: clamp(1.75rem, 5.5vw, 2.5rem);
+        line-height: 1.2;
+      }
+      .store-container {
+        padding: 0 1rem 3rem;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      .section-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+      }
+      .filter-pills {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 0.35rem;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+      .filter-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .items-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .home-header {
+        padding: 0.6rem 0.75rem;
+      }
+      .dash-brand {
+        gap: 0.4rem;
+      }
+      .dash-brand span:first-child {
+        font-size: 1.25rem;
+      }
+      .dash-brand-title {
+        font-size: 0.95rem;
+        letter-spacing: -0.01em;
+      }
+      #home-auth-area {
+        gap: 0.35rem;
+      }
+      #home-auth-area img {
+        width: 28px !important;
+        height: 28px !important;
+      }
+      .header-role-pill {
+        font-size: 0.6rem !important;
+        padding: 0.12rem 0.4rem !important;
+      }
+      .header-btn {
+        padding: 0.35rem 0.6rem !important;
+        font-size: 0.75rem !important;
+      }
+
+      .hero-section {
+        padding: 2.25rem 0.75rem 1.75rem;
+        box-sizing: border-box;
+      }
+      .hero-badge {
+        font-size: 0.68rem;
+        padding: 0.3rem 0.75rem;
+        margin-bottom: 0.85rem;
+        max-width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+      }
+      .hero-title {
+        font-size: clamp(1.4rem, 6.5vw, 1.85rem);
+        line-height: 1.22;
+        margin-bottom: 0.85rem;
+        word-break: break-word;
+        overflow-wrap: break-word;
+      }
+      .hero-desc {
+        font-size: 0.875rem;
+        line-height: 1.5;
+        margin-bottom: 1.35rem;
+        padding: 0 0.25rem;
+      }
+      .hero-cta {
+        width: 100% !important;
+        max-width: 280px !important;
+        padding: 0.75rem 1.25rem !important;
+        font-size: 0.9rem !important;
+        margin: 0 auto;
+      }
+
+      .store-container {
+        padding: 0 0.75rem 2.5rem;
+      }
+      .items-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .item-image-wrap {
+        height: 190px;
+      }
+
+      /* Roblox Value List Modal & Add Item Mobile */
+      .modal-overlay {
+        padding: 0.5rem;
+      }
+      .roblox-value-card {
+        padding: 1rem;
+        border-radius: 14px;
+        gap: 0.85rem;
+        max-height: 94vh;
+      }
+      .roblox-card-top-grid {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+      .roblox-image-box {
+        min-height: 170px;
+        padding: 0.75rem;
+      }
+      .roblox-image-box img {
+        max-height: 150px;
+      }
+      .roblox-title-purple {
+        font-size: 1.3rem;
+      }
+      .roblox-history-box {
+        height: 120px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .home-header {
+        padding: 0.45rem 0.55rem;
+      }
+      .dash-brand-title {
+        font-size: 0.85rem;
+        max-width: 100px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #home-auth-area {
+        gap: 0.25rem;
+      }
+      .header-btn {
+        padding: 0.32rem 0.48rem !important;
+        font-size: 0.7rem !important;
+      }
+      .filter-btn {
+        padding: 0.35rem 0.65rem;
+        font-size: 0.72rem;
+      }
+    }
+  </style>
+</head>
+<body class="dashboard-body">
+
+  <!-- Header -->
+  <header class="home-header">
+    <a href="/" class="dash-brand" aria-label="Anime Loot Hub">
+      <img src="/logo.png" alt="Anime Loot Hub" class="brand-logo-img">
+    </a>
+
+    <nav class="home-nav-links">
+      <a href="/loot-items" id="nav-loot-items" class="home-nav-link">Loot Items</a>
+      <a href="/values" id="nav-values" class="home-nav-link">Values</a>
+      <a href="/trade" id="nav-trade" class="home-nav-link">Trade</a>
+      <a href="/dashboard/item-manager" id="nav-dashboard" class="home-nav-link" style="display: none;">Dashboard</a>
+    </nav>
+
+    <!-- User Auth Area -->
+    <div id="home-auth-area" style="display: flex; align-items: center; gap: 0.45rem;">
+      <a href="login.html" class="btn-secondary header-btn" style="text-decoration: none;">Sign In</a>
+      <a href="signup.html" class="btn-action-3d header-btn" style="text-decoration: none;">Sign Up</a>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-section">
+    <div class="hero-badge">⚡ Official Roblox & Anime Loot Platform</div>
+    <h1 class="hero-title">Track, Value & Discover Exclusive Anime Loot</h1>
+    <p class="hero-desc">
+      Explore real-time trading values, live demand stats, and post your own anime items to trade with the community!
+    </p>
+    <a href="#loot-items" id="btn-browse-hero" class="btn-action-3d hero-cta" style="font-size: 1rem; padding: 0.85rem 1.75rem;">
+      Browse Loot Items &rarr;
+    </a>
+  </section>
+
+  <!-- Store / Items Section -->
+  <main class="store-container" id="loot-items">
+    <div class="section-bar">
+      <div>
+        <h2 style="font-size: 1.5rem; font-weight: 900; color: #F8FAFC; letter-spacing: -0.02em;">Live Loot Catalog</h2>
+        <p style="font-size: 0.875rem; color: #94A3B8; margin-top: 0.2rem;">Click any item card to view real-time trading values & stats</p>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <!-- OLX / Daraz Style Add Item Button -->
+        <button type="button" id="btn-open-post-item" class="btn-action-3d" style="padding: 0.55rem 1.15rem; font-size: 0.875rem; display: inline-flex; align-items: center; gap: 0.4rem;">
+          <span style="font-size: 1rem; line-height: 1;">➕</span> Add Item
+        </button>
+
+        <div class="filter-pills">
+          <button type="button" class="filter-btn active" onclick="filterItems('All')">All Items</button>
+          <button type="button" class="filter-btn" onclick="filterItems('Pet')">Pets</button>
+          <button type="button" class="filter-btn" onclick="filterItems('Weapon')">Weapons</button>
+          <button type="button" class="filter-btn" onclick="filterItems('Relic')">Relics</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Items Grid -->
+    <div id="home-items-grid" class="items-grid">
+      <p style="color: #64748B; grid-column: 1 / -1; text-align: center; padding: 2rem;">Loading items...</p>
+    </div>
+  </main>
+
+  <!-- ==========================================
+       MODAL: OLX / DARAZ STYLE "+ ADD ITEM" POPUP
+       (Users upload image from device or URL, set name, value, & details)
+       ========================================== -->
+  <div id="modal-post-item" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="post-modal-title">
+    <div class="modal-card" style="max-width: 520px; width: 100%; max-height: 92vh; overflow-y: auto;">
+      
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem;">
+        <div>
+          <h2 id="post-modal-title" class="modal-title" style="font-size: 1.35rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span>📸</span> Post Item for Trade
+          </h2>
+          <p class="modal-desc" style="margin-top: 0.25rem;">Upload an image and set your item's trading value (OLX / Daraz style).</p>
+        </div>
+        <button type="button" id="btn-close-post-modal" class="modal-close-btn" aria-label="Close" style="background: none; border: none; font-size: 1.4rem; color: #64748B; cursor: pointer;">✕</button>
+      </div>
+
+      <form id="form-post-item" style="display: flex; flex-direction: column; gap: 1rem;">
+        
+        <!-- Image Upload Box (Drag & Drop or Click) -->
+        <div class="form-group">
+          <label class="form-label" style="display: flex; justify-content: space-between;">
+            <span>Item Image <span style="color: #E11D48;">*</span></span>
+            <span style="font-size: 0.75rem; color: #64748B;">Device file or Web URL</span>
+          </label>
+          
+          <div id="dropzone-post-item" class="post-upload-zone" onclick="document.getElementById('file-post-item').click()">
+            <input type="file" id="file-post-item" accept="image/*" style="display: none;">
+            
+            <div id="post-preview-container" style="display: none; width: 100%; text-align: center;">
+              <img id="post-image-preview" src="" alt="Preview" style="max-height: 160px; max-width: 100%; object-fit: contain; border-radius: 8px;">
+              <p style="font-size: 0.75rem; color: #38BDF8; font-weight: 700; margin-top: 0.4rem;">Click to change photo</p>
+            </div>
+
+            <div id="post-upload-prompt" style="display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding: 1.25rem 0.5rem;">
+              <span style="font-size: 2.2rem;">📁</span>
+              <strong style="color: #F8FAFC; font-size: 0.95rem;">Click / Tap to Select Image from Device</strong>
+              <span style="font-size: 0.78rem; color: #64748B;">Supports PNG, JPG, WebP, GIF (up to 15MB)</span>
+            </div>
+          </div>
+
+          <!-- Fallback URL Input -->
+          <div style="margin-top: 0.5rem;">
+            <input type="url" id="post-image-url" class="form-input" placeholder="Or paste direct image URL (https://...)" style="font-size: 0.85rem; padding: 0.65rem 0.85rem;">
+          </div>
+        </div>
+
+        <!-- Item Name -->
+        <div class="form-group">
+          <label for="post-item-name" class="form-label">Item Name <span style="color: #E11D48;">*</span></label>
+          <input type="text" id="post-item-name" name="name" class="form-input" placeholder="e.g. Kitsune Fox, Demon Slayer Blade" required>
+        </div>
+
+        <!-- Value & Demand Grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label for="post-item-value" class="form-label">Trading Value (💎) <span style="color: #E11D48;">*</span></label>
+            <input type="number" id="post-item-value" name="value" class="form-input" placeholder="e.g. 250 or 45000" min="0" required>
+          </div>
+
+          <div class="form-group">
+            <label for="post-item-demand" class="form-label">Demand</label>
+            <select id="post-item-demand" name="demand" class="form-input" style="height: 48px;">
+              <option value="10/10" selected>10/10 (Highest)</option>
+              <option value="9/10">9/10 (High)</option>
+              <option value="8/10">8/10 (Good)</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Extreme">Extreme</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category & Rarity Grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label for="post-item-category" class="form-label">Category</label>
+            <select id="post-item-category" name="category" class="form-input" style="height: 48px;">
+              <option value="Pet" selected>Pet</option>
+              <option value="Weapon">Weapon</option>
+              <option value="Relic">Relic</option>
+              <option value="Skin">Skin</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="post-item-rarity" class="form-label">Rarity</label>
+            <select id="post-item-rarity" name="rarity" class="form-input" style="height: 48px;">
+              <option value="Prismatic" selected>Prismatic</option>
+              <option value="Mythic">Mythic</option>
+              <option value="Legendary">Legendary</option>
+              <option value="Rare">Rare</option>
+              <option value="Common">Common</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Origin & Trend Grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label for="post-item-origin" class="form-label">Drop Source / Event (Optional)</label>
+            <input type="text" id="post-item-origin" name="origin" class="form-input" value="" placeholder="e.g. Boss Raid, World Drop">
+          </div>
+
+          <div class="form-group">
+            <label for="post-item-trend" class="form-label">Market Trend</label>
+            <select id="post-item-trend" name="trend" class="form-input" style="height: 48px;">
+              <option value="Rising" selected>Rising (📈)</option>
+              <option value="Stable">Stable (⚖️)</option>
+              <option value="Falling">Falling (📉)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Toast Feedback for Post Item -->
+        <div id="post-item-toast" style="display: none; padding: 0.75rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; text-align: center;"></div>
+
+        <!-- Action Buttons -->
+        <div class="modal-actions" style="margin-top: 0.5rem; display: flex; gap: 0.75rem;">
+          <button type="button" id="btn-cancel-post-modal" class="btn-secondary" style="flex: 1; padding: 0.85rem;">Cancel</button>
+          <button type="submit" id="btn-submit-post-item" class="btn-action-3d" style="flex: 2; justify-content: center; padding: 0.85rem;">
+            <span>🚀 Publish to Catalog</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let allItems = [];
+    let selectedItem = null;
+
+    function resolveItemImage(img) {
+      if (!img) return 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400';
+      if (img.startsWith('http://') || img.startsWith('https://') || img.startsWith('data:') || img.startsWith('/')) {
+        return img;
+      }
+      return '/' + img;
+    }
+
+    // Load Items from MongoDB API
+    async function fetchHomeItems() {
+      const container = document.getElementById("home-items-grid");
+      console.log("🚀 [Client] Connecting to API endpoint: /api/items...");
+      try {
+        const res = await fetch("/api/items");
+        const data = await res.json();
+        console.log("📦 [Client] API Response status:", res.status, "Success:", data.success, "Items Count:", data.items ? data.items.length : 0);
+        if (res.ok && data.success && Array.isArray(data.items)) {
+          allItems = data.items;
+          renderItems(allItems);
+          await checkUrlForSlug();
+        } else {
+          container.innerHTML = `<p style="color: #64748B;">Could not load items.</p>`;
+        }
+      } catch (err) {
+        console.error("❌ [Client] API Connection Error:", err);
+        container.innerHTML = `<p style="color: #64748B;">Network error. Please try again.</p>`;
+      }
+    }
+
+    function renderItems(items) {
+      const container = document.getElementById("home-items-grid");
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; background: #FFFFFF; border: 1.5px dashed #CBD5E1; border-radius: 16px;">
+            <p style="font-weight: 700; color: #0F172A;">No items in this category yet.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        const origVal = Number(item.value);
+        const saleVal = Math.round(origVal * 0.8);
+        const cleanSlug = slugify(item.name);
+        return `
+        <a href="/item/${cleanSlug}" class="item-card-3d clickable-card" style="text-decoration: none; color: inherit; display: block; position: relative;">
+          <div class="item-image-wrap">
+            <span class="item-rarity-badge">${escapeHtml(item.rarity || "Legendary")}</span>
+            <span class="sale-badge-corner">-20% SALE</span>
+            <img class="item-image" src="${escapeHtml(resolveItemImage(item.image))}" alt="${escapeHtml(item.name)}" onerror="this.src='https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400';">
+          </div>
+          <div class="item-card-body">
+            <span class="item-category-tag">${escapeHtml(item.category || "Pet")} &bull; Demand: ${escapeHtml(item.demand || "High")}</span>
+            <h3 class="item-name">${escapeHtml(item.name)}</h3>
+            
+            <div class="item-value-box">
+              <span class="item-value-label">20% Flash Sale</span>
+              <div style="display: flex; align-items: baseline; gap: 0.45rem;">
+                <span class="item-value-num">💎 ${saleVal.toLocaleString()}</span>
+                <span style="text-decoration: line-through; color: #94A3B8; font-size: 0.8rem; font-weight: 700;">💎 ${origVal.toLocaleString()}</span>
+              </div>
+            </div>
+            <p style="font-size: 0.75rem; color: #818CF8; margin-top: 0.35rem; font-weight: 700;">View item page &rarr;</p>
+          </div>
+        </a>
+      `}).join("");
+    }
+
+    function getLoggedInUser() {
+      try {
+        const raw = localStorage.getItem("anime_loot_current_user");
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getStoreBaseUrl() {
+      return '';
+    }
+
+    function syncCurrentStoreUrl() {
+      const path = window.location.pathname;
+
+      if (
+        path.startsWith('/item/') ||
+        path.startsWith('/category/') ||
+        path.startsWith('/action/') ||
+        path === '/loot-items' ||
+        path === '/loot-items/' ||
+        path === '/values' ||
+        path === '/values/' ||
+        path === '/items' ||
+        path === '/items/'
+      ) {
+        return; // Don't overwrite specialized slugs
+      }
+
+      const rawUser = localStorage.getItem("anime_loot_current_user");
+      if (rawUser) {
+        // User is logged in:
+        // Requirement: "jab user login hu jye to local host k sth show ho dashboard"
+        if (path === '/' || path === '') {
+          window.history.replaceState({ page: 'dashboard' }, document.title, '/dashboard');
+        }
+      } else {
+        // No user logged in:
+        // Requirement: "agr koi b user logoin nhi hai side pr likha arha hai sign in or signup tab bs localhist hi likha"
+        if (path === '/dashboard' || path === '/dashboard/') {
+          window.history.replaceState({ page: 'home' }, document.title, '/');
+        } else if (path === '/store' || path.startsWith('/store') || path === '/user' || path.startsWith('/user')) {
+          window.history.replaceState({ page: 'home' }, document.title, '/');
+        }
+      }
+    }
+
+    function filterItems(category, updateUrl = true) {
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.textContent.includes(category) || (category === 'All' && btn.textContent.includes('All')));
+      });
+
+      if (category === 'All') {
+        renderItems(allItems);
+      } else {
+        const filtered = allItems.filter(i => (i.category || '').toLowerCase() === category.toLowerCase());
+        renderItems(filtered);
+      }
+
+      if (updateUrl) {
+        if (category === 'All') {
+          console.log("📂 [Client] Filter category: All -> URL: /loot-items");
+          window.history.pushState({ category: 'All' }, "All Loot Items", '/loot-items');
+        } else {
+          const catSlug = slugify(category);
+          const target = `/category/${catSlug}`;
+          console.log("📂 [Client] Filter category slug URL:", target);
+          window.history.pushState({ category }, `Category: ${category}`, target);
+        }
+      }
+    }
+
+    function slugify(text) {
+      return (text || '')
+        .toString()
+        .toLowerCase()
+        .trim()
+        .replace(/[\s\W-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    // Check URL path on load or back/forward navigation
+    async function checkUrlForSlug() {
+      const path = window.location.pathname;
+
+      // 1. Item Detail Route: /item/:slug -> Direct to dedicated Item Page!
+      if (path.startsWith('/item/')) {
+        window.location.href = path;
+        return;
+      }
+
+      // 2. Action Route: /action/add-item
+      if (path.includes('/action/add-item')) {
+        const postModal = document.getElementById("modal-post-item");
+        if (postModal) postModal.classList.add("active");
+        return;
+      }
+
+      // 3. Loot Items / Values Route: /loot-items, /items, /values
+      if (
+        path === '/loot-items' ||
+        path === '/loot-items/' ||
+        path === '/items' ||
+        path === '/items/' ||
+        path === '/values' ||
+        path === '/values/'
+      ) {
+        filterItems('All', false);
+        setTimeout(() => {
+          document.getElementById("loot-items")?.scrollIntoView({ behavior: "smooth" });
+        }, 120);
+        return;
+      }
+
+      // 4. Category Route: /category/:cat
+      if (path.includes('/category/')) {
+        const catPart = path.split('/category/')[1]?.replace(/\/$/, '').toLowerCase();
+        if (catPart) {
+          const matchedCategory = catPart === 'all' ? 'All' :
+            (catPart.includes('pet') ? 'Pets' :
+              (catPart.includes('weapon') ? 'Weapons' :
+                (catPart.includes('relic') ? 'Relics' : catPart)));
+          filterItems(matchedCategory, false);
+        }
+        return;
+      }
+
+      // 5. Default Store Route -> Normalize to / (or /dashboard if logged in)
+      syncCurrentStoreUrl();
+    }
+
+    window.addEventListener('popstate', checkUrlForSlug);
+
+    // ==========================================
+    // OLX / DARAZ STYLE "+ ADD ITEM" MODAL LOGIC
+    // (File Upload with Instant Preview or Image URL)
+    // ==========================================
+    function initPostItemModal() {
+      const modal = document.getElementById("modal-post-item");
+      const btnOpen = document.getElementById("btn-open-post-item");
+      const btnClose = document.getElementById("btn-close-post-modal");
+      const btnCancel = document.getElementById("btn-cancel-post-modal");
+      const form = document.getElementById("form-post-item");
+      const fileInput = document.getElementById("file-post-item");
+      const urlInput = document.getElementById("post-image-url");
+      const previewImg = document.getElementById("post-image-preview");
+      const previewContainer = document.getElementById("post-preview-container");
+      const uploadPrompt = document.getElementById("post-upload-prompt");
+      const toast = document.getElementById("post-item-toast");
+      const submitBtn = document.getElementById("btn-submit-post-item");
+
+      let uploadedBase64 = "";
+
+      const closeModal = () => {
+        modal.classList.remove("active");
+        form.reset();
+        uploadedBase64 = "";
+        previewContainer.style.display = "none";
+        uploadPrompt.style.display = "flex";
+        toast.style.display = "none";
+        if (window.location.pathname.includes('/action/')) {
+          window.history.pushState({}, document.title, '/');
+        }
+      };
+
+      if (btnOpen) btnOpen.addEventListener("click", () => {
+        modal.classList.add("active");
+        toast.style.display = "none";
+        document.getElementById("post-item-name")?.focus();
+        window.history.pushState({ action: 'add-item' }, "Add Item", "/action/add-item");
+      });
+
+      if (btnClose) btnClose.addEventListener("click", closeModal);
+      if (btnCancel) btnCancel.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      // Handle Device File Upload with Live Preview
+      if (fileInput) {
+        fileInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+
+          if (file.size > 15 * 1024 * 1024) {
+            alert("File is too large! Please choose an image smaller than 15MB.");
+            fileInput.value = "";
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            uploadedBase64 = event.target.result;
+            previewImg.src = uploadedBase64;
+            uploadPrompt.style.display = "none";
+            previewContainer.style.display = "block";
+            if (urlInput) urlInput.value = ""; // Clear url if file uploaded
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Handle Fallback URL input
+      if (urlInput) {
+        urlInput.addEventListener("input", (e) => {
+          const urlVal = e.target.value.trim();
+          if (urlVal) {
+            uploadedBase64 = "";
+            previewImg.src = urlVal;
+            uploadPrompt.style.display = "none";
+            previewContainer.style.display = "block";
+          } else if (!fileInput.files.length) {
+            uploadPrompt.style.display = "flex";
+            previewContainer.style.display = "none";
+          }
+        });
+      }
+
+      // Form Submit -> POST /api/items
+      if (form) {
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          toast.style.display = "none";
+
+          const name = document.getElementById("post-item-name").value.trim();
+          const value = Number(document.getElementById("post-item-value").value);
+          const category = document.getElementById("post-item-category").value;
+          const rarity = document.getElementById("post-item-rarity").value;
+          const demand = document.getElementById("post-item-demand").value;
+          const origin = (document.getElementById("post-item-origin")?.value.trim()) || "Community Loot";
+          const trend = document.getElementById("post-item-trend").value;
+
+          const image = uploadedBase64 || (urlInput ? urlInput.value.trim() : "");
+
+          if (!name || !image || isNaN(value) || value < 0) {
+            toast.style.display = "block";
+            toast.style.background = "#FEE2E2";
+            toast.style.color = "#991B1B";
+            toast.style.border = "1px solid #F87171";
+            toast.textContent = "Please provide an image, item name, and valid trading value.";
+            return;
+          }
+
+          const rawUser = localStorage.getItem("anime_loot_current_user");
+          let createdBy = "Community Trader";
+          let requesterRole = "user";
+          let submittedByEmail = "";
+          if (rawUser) {
+            try {
+              const u = JSON.parse(rawUser);
+              createdBy = u.fullName || u.name || u.email || "Community Trader";
+              requesterRole = u.role || "user";
+              submittedByEmail = u.email || "";
+            } catch (err) {}
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = "<span>🚀 Publishing Item...</span>";
+
+          try {
+            const res = await fetch("/api/items", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                name,
+                image,
+                value,
+                category,
+                rarity,
+                demand,
+                origin,
+                trend,
+                hatchRate: "0.08%",
+                age: "1 days",
+                weight: "N/A",
+                requesterRole,
+                submittedByEmail,
+                createdBy
+              })
+            });
+
+            const data = await res.json();
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = "<span>🚀 Publish to Catalog</span>";
+
+            if (res.ok && data.success && data.item) {
+              if (data.isPending) {
+                // User submitted item -> Pending review notice!
+                toast.style.display = "block";
+                toast.style.background = "#FEF3C7";
+                toast.style.color = "#92400E";
+                toast.style.border = "1px solid #FCD34D";
+                toast.textContent = `⏳ "${data.item.name}" submitted for review! An Admin or Moderator will review and approve it before it appears in the store.`;
+
+                setTimeout(() => {
+                  closeModal();
+                }, 2500);
+              } else {
+                // Admin or Moderator auto-approved -> published immediately!
+                toast.style.display = "block";
+                toast.style.background = "#DCFCE7";
+                toast.style.color = "#166534";
+                toast.style.border = "1px solid #86EFAC";
+                toast.textContent = `🎉 "${data.item.name}" published to catalog successfully!`;
+
+                // Prepend to allItems and update live catalog immediately
+                allItems.unshift(data.item);
+                renderItems(allItems);
+
+                setTimeout(() => {
+                  closeModal();
+                  window.location.href = '/item/' + slugify(data.item.name);
+                }, 700);
+              }
+            } else {
+              toast.style.display = "block";
+              toast.style.background = "#FEE2E2";
+              toast.style.color = "#991B1B";
+              toast.style.border = "1px solid #F87171";
+              toast.textContent = data.error || "Failed to post item.";
+            }
+          } catch (err) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = "<span>🚀 Publish to Catalog</span>";
+            toast.style.display = "block";
+            toast.style.background = "#FEE2E2";
+            toast.style.color = "#991B1B";
+            toast.style.border = "1px solid #F87171";
+            toast.textContent = "Network error. Please try again.";
+          }
+        });
+      }
+    }
+
+    // Populate Topbar with Current User Status
+    // ==========================================
+    // Robot Avatar Assets & Fallback Resolver
+    // ==========================================
+    const DEFAULT_ROBOT_AVATAR = "/robot_avatar.svg";
+    const FALLBACK_ROBOT_B64 = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWUxYjRiIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBmMTcyYSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaGYiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNjM2NmYxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDgiIGZpbGw9InVybCgjYmcpIiBzdHJva2U9IiM4MThjZjgiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxsaW5lIHgxPSI1MCIgeTE9IjI2IiB4Mj0iNTAiIHkyPSIxNSIgc3Ryb2tlPSIjYzdkMmZlIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjUwIiBjeT0iMTMiIHI9IjQuNSIgZmlsbD0iIzM4YmRmOCIvPgogIDxyZWN0IHg9IjE4IiB5PSI0MSIgd2lkdGg9IjYiIGhlaWdodD0iMTUiIHJ4PSIzIiBmaWxsPSIjOTRhM2I4Ii8+CiAgPHJlY3QgeD0iNzYiIHk9IjQxIiB3aWR0aD0iNiIgaGVpZ2h0PSIxNSIgcng9IjMiIGZpbGw9IiM5NGEzYjgiLz4KICA8cmVjdCB4PSIyNCIgeT0iMjciIHdpZHRoPSI1MiIgaGVpZ2h0PSI0MyIgcng9IjEyIiBmaWxsPSJ1cmwoI2hmKSIgc3Ryb2tlPSIjYTViNGZjIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxyZWN0IHg9IjMwIiB5PSIzNCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjIyIiByeD0iNiIgZmlsbD0iIzA5MGQxNiIvPgogIDxjaXJjbGUgY3g9IjQxIiBjeT0iNDUiIHI9IjQuNSIgZmlsbD0iIzM4YmRmOCIvPgogIDxjaXJjbGUgY3g9IjQxIiBjeT0iNDUiIHI9IjIiIGZpbGw9IiNmZmZmZmYiLz4KICA8Y2lyY2xlIGN4PSI1OSIgY3k9IjQ1IiByPSI0LjUiIGZpbGw9IiMzOGJkZjgiLz4KICA8Y2lyY2xlIGN4PSI1OSIgY3k9IjQ1IiByPSIyIiBmaWxsPSIjZmZmZmZmIi8+CiAgPHJlY3QgeD0iNDIiIHk9IjU5IiB3aWR0aD0iMTYiIGhlaWdodD0iMyIgcng9IjEuNSIgZmlsbD0iIzA2YjZkNCIvPgogIDxwYXRoIGQ9Ik0gMjggNzggUSA1MCA3MiA3MiA3OCBMIDc2IDk2IFEgNTAgOTkgMjQgOTYgWiIgZmlsbD0iIzMzNDE1NSIvPgogIDxjaXJjbGUgY3g9IjUwIiBjeT0iODUiIHI9IjMiIGZpbGw9IiMzOGJkZjgiLz4KPC9zdmc+";
+
+    function resolveUserAvatar(user) {
+      if (!user) return DEFAULT_ROBOT_AVATAR;
+      if (user.avatar && typeof user.avatar === 'string' && user.avatar.trim() && !user.avatar.includes('api.dicebear.com')) {
+        return user.avatar.trim();
+      }
+      return DEFAULT_ROBOT_AVATAR;
+    }
+
+    function checkUserSession() {
+      const authArea = document.getElementById("home-auth-area");
+      const rawUser = localStorage.getItem("anime_loot_current_user");
+
+      if (rawUser) {
+        try {
+          const user = JSON.parse(rawUser);
+          const role = (user.role || "user").toLowerCase();
+          const avatarUrl = resolveUserAvatar(user);
+
+          // Update URL bar: When logged in, show /dashboard next to localhost
+          if (window.location.pathname === '/' || window.location.pathname === '') {
+            window.history.replaceState({ page: 'dashboard' }, document.title, '/dashboard');
+          }
+
+          // Update center navbar: Show Dashboard link for Admin & Moderator
+          const navDashboard = document.getElementById("nav-dashboard");
+          if (navDashboard) {
+            navDashboard.style.display = (role === 'admin' || role === 'moderator') ? 'inline-block' : 'none';
+          }
+
+          // Clean button navigation (No MongoDB IDs or numbers in the URL!)
+          const dashboardBtn = (role === 'admin' || role === 'moderator')
+            ? `<a href="/dashboard/item-manager" class="btn-action-3d header-btn" style="text-decoration: none;">⚙️ Dashboard</a>`
+            : '';
+
+          const displayName = escapeHtml(user.fullName || user.name || (user.email ? user.email.split('@')[0] : 'User'));
+          const initial = displayName.charAt(0).toUpperCase() || 'U';
+
+          authArea.innerHTML = `
+            <div style="position: relative;">
+              <!-- User Info Badge (Clickable) -->
+              <div id="btn-user-profile-badge" 
+                   role="button" 
+                   tabindex="0" 
+                   aria-haspopup="true" 
+                   aria-expanded="false" 
+                   title="Click to view profile & trading stats"
+                   style="display: flex; align-items: center; gap: 0.55rem; cursor: pointer; padding: 0.25rem 0.6rem; border-radius: 999px; transition: all 0.15s ease; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1);">
+                <span style="width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%); display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.95rem; color: #060810; box-shadow: 0 0 10px rgba(0, 210, 255, 0.45); flex-shrink: 0;">
+                  ${initial}
+                </span>
+                <span style="font-weight: 800; font-size: 0.925rem; color: #FFFFFF; letter-spacing: -0.01em;">${displayName}</span>
+                <span class="role-pill ${role} header-role-pill">${role.toUpperCase()}</span>
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#94A3B8" stroke-width="2.5" style="margin-left: 1px; transition: transform 0.2s;"><path d="M6 9l6 6 6-6"></path></svg>
+              </div>
+
+              <!-- Profile & Stats Dropdown Card -->
+              <div id="user-profile-dropdown-card" 
+                   style="display: none; position: absolute; top: calc(100% + 10px); right: 0; width: 330px; background: #0B0F19; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85), 0 0 25px rgba(0, 210, 255, 0.2); backdrop-filter: blur(24px); padding: 1.25rem; z-index: 1000; box-sizing: border-box; text-align: left;">
+                
+                <!-- User Header Info -->
+                <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.85rem;">
+                  <span style="width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%); display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.35rem; color: #060810; box-shadow: 0 0 14px rgba(0, 210, 255, 0.5); flex-shrink: 0;">
+                    ${initial}
+                  </span>
+                  <div style="min-width: 0; flex: 1;">
+                    <div style="font-weight: 800; font-size: 1.05rem; color: #FFFFFF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                      ${displayName}
+                    </div>
+                    <div style="font-size: 0.785rem; color: #94A3B8; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: 4px;">
+                      <span>📧</span> <span title="${escapeHtml(user.email || '')}">${escapeHtml(user.email || 'No email')}</span>
+                    </div>
+                    <span class="role-pill ${role} header-role-pill" style="margin-top: 4px; display: inline-block;">${role.toUpperCase()}</span>
+                  </div>
+                </div>
+
+                <!-- Divider -->
+                <div style="height: 1px; background: rgba(255, 255, 255, 0.08); margin: 0.85rem 0;"></div>
+
+                <!-- Live Trading & Catalog Stats Grid -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-bottom: 0.85rem;">
+                  <div style="background: #131927; border: 1px solid #1E293B; border-radius: 10px; padding: 0.6rem 0.75rem;">
+                    <span style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.04em; display: block;">Total Trades</span>
+                    <span id="user-stat-trades" style="font-size: 1.2rem; font-weight: 900; color: #00F0FF; display: block; margin-top: 2px;">0</span>
+                  </div>
+                  <div style="background: #131927; border: 1px solid #1E293B; border-radius: 10px; padding: 0.6rem 0.75rem;">
+                    <span style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.04em; display: block;">Active Floor</span>
+                    <span id="user-stat-active-trades" style="font-size: 1.2rem; font-weight: 900; color: #10B981; display: block; margin-top: 2px;">0</span>
+                  </div>
+                  <div style="background: #131927; border: 1px solid #1E293B; border-radius: 10px; padding: 0.6rem 0.75rem;">
+                    <span style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.04em; display: block;">Items Posted</span>
+                    <span id="user-stat-items" style="font-size: 1.2rem; font-weight: 900; color: #F59E0B; display: block; margin-top: 2px;">0</span>
+                  </div>
+                  <div style="background: #131927; border: 1px solid #1E293B; border-radius: 10px; padding: 0.6rem 0.75rem;">
+                    <span style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.04em; display: block;">Account</span>
+                    <span style="font-size: 0.85rem; font-weight: 800; color: #60A5FA; display: block; margin-top: 4px;">ACTIVE</span>
+                  </div>
+                </div>
+
+                <!-- Actions -->
+                <a href="/trade" style="display: flex; align-items: center; justify-content: center; gap: 0.4rem; width: 100%; box-sizing: border-box; text-align: center; background: #131927; border: 1px solid #1E293B; border-radius: 8px; padding: 0.55rem; color: #93C5FD; font-size: 0.825rem; font-weight: 700; text-decoration: none; margin-bottom: 0.5rem; transition: background 0.15s ease;">
+                  <span>🔄</span> Live Trading Floor &rarr;
+                </a>
+                <button type="button" onclick="logoutUser()" class="btn-logout" style="width: 100%; padding: 0.55rem; font-size: 0.825rem; margin-top: 0;">Logout</button>
+              </div>
+            </div>
+            ${dashboardBtn}
+            <button type="button" onclick="logoutUser()" class="btn-logout header-btn">Logout</button>
+          `;
+
+          // Setup Interactive Profile Dropdown Toggle
+          const badgeTrigger = document.getElementById("btn-user-profile-badge");
+          const dropdownCard = document.getElementById("user-profile-dropdown-card");
+
+          if (badgeTrigger && dropdownCard) {
+            badgeTrigger.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const isOpen = dropdownCard.style.display === "block";
+              dropdownCard.style.display = isOpen ? "none" : "block";
+
+              if (!isOpen && user.email) {
+                fetch('/api/users/profile?email=' + encodeURIComponent(user.email))
+                  .then(r => r.json())
+                  .then(data => {
+                    if (data && data.success && data.stats) {
+                      const tEl = document.getElementById("user-stat-trades");
+                      const aEl = document.getElementById("user-stat-active-trades");
+                      const iEl = document.getElementById("user-stat-items");
+                      if (tEl) tEl.textContent = data.stats.totalTrades ?? 0;
+                      if (aEl) aEl.textContent = data.stats.activeTrades ?? 0;
+                      if (iEl) iEl.textContent = data.stats.totalItems ?? 0;
+                    }
+                  })
+                  .catch(() => {});
+              }
+            });
+
+            document.addEventListener("click", (e) => {
+              if (!dropdownCard.contains(e.target) && !badgeTrigger.contains(e.target)) {
+                dropdownCard.style.display = "none";
+              }
+            });
+          }
+
+          // Verify active status with server (Realtime block enforcement)
+          if (user.email) {
+            fetch('/api/auth/verify-session?email=' + encodeURIComponent(user.email))
+              .then(res => res.json())
+              .then(data => {
+                if (data && data.blocked) {
+                  localStorage.removeItem("anime_loot_auth_token");
+                  localStorage.removeItem("anime_loot_current_user");
+                  alert("Account Suspended: Your account has been blocked by an administrator. Access Denied.");
+                  window.location.href = "login.html?blocked=1";
+                }
+              })
+              .catch(() => {});
+          }
+
+          // If cached user object lacks MongoDB _id, retrieve and sync in background for database
+          if (!user._id && user.email) {
+            fetch('/api/auth/users')
+              .then(res => res.json())
+              .then(data => {
+                if (data && data.users) {
+                  const found = data.users.find(u => u.email && u.email.toLowerCase() === user.email.toLowerCase());
+                  if (found && found._id) {
+                    user._id = found._id;
+                    localStorage.setItem("anime_loot_current_user", JSON.stringify(user));
+                  }
+                }
+              })
+              .catch(() => {});
+          }
+        } catch (e) {
+          console.warn("Invalid user session", e);
+        }
+      } else {
+        // No user logged in: clean address bar to localhost only (/)
+        if (window.location.pathname === '/dashboard' || window.location.pathname === '/dashboard/') {
+          window.history.replaceState({ page: 'home' }, document.title, '/');
+        }
+        syncCurrentStoreUrl();
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("anime_loot_auth_token");
+      localStorage.removeItem("anime_loot_current_user");
+      window.location.href = "/";
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function initNavLootItems() {
+      const navLoot = document.getElementById("nav-loot-items");
+      const navValues = document.getElementById("nav-values");
+
+      const handleLootClick = (e, slug, title) => {
+        e.preventDefault();
+        window.history.pushState({ page: slug }, title, slug);
+        filterItems('All', false);
+        document.getElementById("loot-items")?.scrollIntoView({ behavior: "smooth" });
+      };
+
+      if (navLoot) {
+        navLoot.addEventListener("click", (e) => handleLootClick(e, '/loot-items', 'Loot Items | Anime Loot Hub'));
+      }
+      if (navValues) {
+        navValues.addEventListener("click", (e) => handleLootClick(e, '/values', 'Item Values | Anime Loot Hub'));
+      }
+    }
+
+    function initHeroBrowseButton() {
+      const browseBtn = document.getElementById("btn-browse-hero");
+      if (browseBtn) {
+        browseBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          window.history.pushState({ page: 'loot-items' }, "Loot Items | Anime Loot Hub", '/loot-items');
+          filterItems('All', false);
+          document.getElementById("loot-items")?.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      checkUserSession();
+      initNavLootItems();
+      initHeroBrowseButton();
+      fetchHomeItems();
+      initPostItemModal();
+    });
+  </script>
+</body>
+</html>

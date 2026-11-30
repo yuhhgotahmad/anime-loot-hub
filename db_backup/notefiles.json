@@ -1,0 +1,270 @@
+[
+  {
+    "_id": {
+      "$oid": "6ad35df35e2d247d0167a2c8"
+    },
+    "title": "WhatsApp Image 2026-09-24 at 10.35.30 AM.jpeg",
+    "originalName": "WhatsApp Image 2026-09-24 at 10.35.30 AM.jpeg",
+    "fileType": "image",
+    "fileName": "WhatsApp_Image_2026-09-24_at_10_35_30_AM-1792237043232-166434480.jpeg",
+    "filePath": "/uploads/WhatsApp_Image_2026-09-24_at_10_35_30_AM-1792237043232-166434480.jpeg",
+    "size": {
+      "$numberInt": "383124"
+    },
+    "sizeFormatted": "374.1 KB",
+    "mimetype": "image/jpeg",
+    "userEmail": "bloxlux04@gmail.com",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792237043250"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad37b09dcb458d7c4672cfb"
+    },
+    "title": "My First Project Note",
+    "description": "Testing notes creation with title and image",
+    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db",
+    "category": "General",
+    "isPinned": true,
+    "user": null,
+    "userName": "Guest User",
+    "userEmail": "",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792244489664"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792244489664"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad37b19dcb458d7c4672d00"
+    },
+    "title": "Authenticated User Note",
+    "description": "This note belongs to logged in user",
+    "image": "https://images.unsplash.com/photo-1499750310107-5fef28a66643",
+    "category": "Work",
+    "isPinned": false,
+    "user": null,
+    "userName": "Guest User",
+    "userEmail": "",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792244505857"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792244505857"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad37b24dcb458d7c4672d03"
+    },
+    "title": "Ahmed Note with Image",
+    "description": "Note added after login",
+    "image": "https://images.unsplash.com/photo-1499750310107-5fef28a66643",
+    "category": "Personal",
+    "isPinned": false,
+    "user": null,
+    "userName": "Guest User",
+    "userEmail": "",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792244516299"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792244516299"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad37b36dcb458d7c4672d0a"
+    },
+    "title": "Note by Logged-in User",
+    "description": "This note has user details attached!",
+    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db",
+    "category": "Work",
+    "isPinned": true,
+    "user": {
+      "$oid": "6ad37b36dcb458d7c4672d07"
+    },
+    "userName": "User 1878",
+    "userEmail": "user_1878_4063@example.com",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792244534216"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792244534216"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad37b40dcb458d7c4672d0c"
+    },
+    "title": "Note with Uploaded Image",
+    "description": "Uploaded via multipart form-data",
+    "image": "http://127.0.0.1:5000/uploads/note-1792244544675-273872287.png",
+    "category": "General",
+    "isPinned": false,
+    "user": null,
+    "userName": "Guest User",
+    "userEmail": "",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792244544680"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792244544680"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad37ecadcb458d7c4672d17"
+    },
+    "title": "My Project Note",
+    "description": "Important note details here",
+    "image": "http://localhost:5000/uploads/note-1792245450339-758607843.jpeg",
+    "category": "Work",
+    "isPinned": false,
+    "user": {
+      "$oid": "6ad37e0edcb458d7c4672d14"
+    },
+    "userName": "Ahmii Gill",
+    "userEmail": "ahmii104@gmail.com",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792245450342"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792245450342"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad37f5cdcb458d7c4672d1a"
+    },
+    "title": "My Project Note",
+    "description": "Important note details here",
+    "image": "http://localhost:5000/uploads/note-1792245596781-636086206.jpeg",
+    "category": "Work",
+    "isPinned": false,
+    "user": {
+      "$oid": "6ad37e0edcb458d7c4672d14"
+    },
+    "userName": "Ahmii Gill",
+    "userEmail": "ahmii104@gmail.com",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792245596783"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792245596783"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad3811b8e439233c184e27c"
+    },
+    "title": "iiuiuiu",
+    "description": "Important note details here",
+    "image": "http://localhost:5000/uploads/note-1792246043989-125867511.jpeg",
+    "category": "Work",
+    "isPinned": false,
+    "user": {
+      "$oid": "6ad37e0edcb458d7c4672d14"
+    },
+    "userName": "Ahmii Gill",
+    "userEmail": "ahmii104@gmail.com",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792246044001"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792246044001"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad3815a8e439233c184e27f"
+    },
+    "title": "iiuiuiu",
+    "description": "Important note details here",
+    "image": "http://localhost:5000/uploads/note-1792246106057-328214232.jpeg",
+    "category": "Work",
+    "isPinned": false,
+    "user": {
+      "$oid": "6ad37e0edcb458d7c4672d14"
+    },
+    "userName": "Ahmii Gill",
+    "userEmail": "ahmii104@gmail.com",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792246106061"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792246106061"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  }
+]

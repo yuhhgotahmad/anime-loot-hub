@@ -1,0 +1,921 @@
+[
+  {
+    "_id": {
+      "$oid": "6acdd1b83cc93831a43f5840"
+    },
+    "name": "Usman Tariq (Updated)",
+    "email": "usman.tariq@example.com",
+    "password": "$2a$10$5Gu./qYk0Y2jjMzlcreKOODsJ5z4r37arDEPYPPkFNeOXAwnmtB8i",
+    "role": "user",
+    "phone": "+92 300 1112233",
+    "age": {
+      "$numberInt": "27"
+    },
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1791873464840"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793711896501"
+      }
+    },
+    "__v": {
+      "$numberInt": "1"
+    },
+    "cart": []
+  },
+  {
+    "_id": {
+      "$oid": "6ace1c86950e3f9b8039c238"
+    },
+    "name": "Test Postman User",
+    "email": "testuser_1791892614507@example.com",
+    "password": "$2a$10$9TzBh1z.s9EJJQfv3MNvoOj3NxMwoYR6b3Z332IQokrO2.qSlYUdS",
+    "role": "user",
+    "phone": "+92 300 1112233",
+    "age": null,
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1791892614743"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1791892614743"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ace1d58782531ce3e1c41a1"
+    },
+    "name": "Muhammad Ali Updated",
+    "email": "ali@example.com",
+    "password": "$2a$10$Gadse9SH/YYYMZVCXZzZFOb1OObf3JucMCp03800mYQ/PWjvmK9W.",
+    "role": "user",
+    "phone": "+92 300 9999999",
+    "age": {
+      "$numberInt": "26"
+    },
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1791892824676"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1791899783358"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "resetPasswordExpire": null,
+    "resetPasswordToken": null
+  },
+  {
+    "_id": {
+      "$oid": "6ace2f17782531ce3e1c41c0"
+    },
+    "name": "Muhammad Ali",
+    "email": "ahmed99@gmail.com",
+    "password": "$2a$10$Y5JLZgqPh3RLEJSVvrEuCesDOUadK20P8vFbwbL4M.yUIJ70J.Fxm",
+    "role": "user",
+    "phone": "+92 300 1234567",
+    "age": {
+      "$numberInt": "25"
+    },
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1791897367722"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1791897367722"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ace396b244046eb0fa50724"
+    },
+    "name": "User 4859",
+    "email": "user_4859_1538@example.com",
+    "password": "$2a$10$XLhR0sMAIF8Q0b4p8ZlHdOUoSKkMRMOuCGQoL/OKX5YnF..ZSkNHW",
+    "role": "user",
+    "phone": "+92 300 4859567",
+    "age": {
+      "$numberInt": "23"
+    },
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1791900011544"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1791900011544"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ace3a90244046eb0fa50727"
+    },
+    "name": "Hamza Tariq",
+    "email": "hamza.dev@example.com",
+    "password": "$2a$10$yBP9c2ItpZ0qJf3SueUukegAD18HSeI1qpp7PdmE9/nvhMlDr4ocO",
+    "role": "user",
+    "phone": "+92 311 9876543",
+    "age": {
+      "$numberInt": "24"
+    },
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1791900304105"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1791900773472"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ace3dfcee7be35c7f710905"
+    },
+    "name": "Student Test User",
+    "email": "test_prev_1791901179970@example.com",
+    "password": "$2a$10$Q14WF.fV4P/8Ff6XTeqKD.vdiim/lbfLhouY0OiXpby9KjVzWuolK",
+    "role": "user",
+    "phone": "",
+    "age": null,
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1791901180063"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1791901180393"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ace3e96ee7be35c7f71090d"
+    },
+    "name": "ahmedjutt",
+    "email": "ahmed246@gmail.com",
+    "password": "$2a$10$BPWjDSH4.c.0/fkQYsJLr.e48rpLTAt2AwUrqFrMuQjRl.61ftq.u",
+    "role": "user",
+    "phone": "+92 311 9876543",
+    "age": {
+      "$numberInt": "24"
+    },
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1791901334903"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1791901334903"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ace402f171446a70da65b04"
+    },
+    "name": "No Email Test",
+    "email": "noemail_user_1791901743581@example.com",
+    "password": "$2a$10$wVqxnlJS4obDI/4WBoLHQuSPhBqKRhsypTMKIP3KfOtL36cer0FwK",
+    "role": "user",
+    "phone": "",
+    "age": null,
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1791901743678"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1791901744021"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad35d494a7f899e0f614e07"
+    },
+    "name": "Wolf X",
+    "email": "bloxlux04@gmail.com",
+    "password": "$2a$10$QPgcY0UE6qr6F61D/3JOS.3Cly7QfenpoDb60mIF6irp8N/tyWB72",
+    "role": "user",
+    "authProvider": "google",
+    "avatar": "https://lh3.googleusercontent.com/a/ACg8ocKppmdiCQedNdUBL7rzofeDCnTovNDesR_ssmLO_wlAao5dVb0=s96-c",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792236873715"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794490329137"
+      }
+    },
+    "__v": {
+      "$numberInt": "1"
+    },
+    "uploadedFiles": [
+      {
+        "title": "WhatsApp Image 2026-09-24 at 10.35.30 AM.jpeg",
+        "originalName": "WhatsApp Image 2026-09-24 at 10.35.30 AM.jpeg",
+        "fileName": "WhatsApp_Image_2026-09-24_at_10_35_30_AM-1792237043232-166434480.jpeg",
+        "filePath": "/uploads/WhatsApp_Image_2026-09-24_at_10_35_30_AM-1792237043232-166434480.jpeg",
+        "fileType": "image",
+        "sizeFormatted": "374.1 KB",
+        "uploadedAt": {
+          "$date": {
+            "$numberLong": "1792237043250"
+          }
+        }
+      }
+    ],
+    "isActive": true,
+    "phone": "",
+    "cart": []
+  },
+  {
+    "_id": {
+      "$oid": "6ad35e195e2d247d0167a2cc"
+    },
+    "name": "Test Mongo User",
+    "email": "test_mongo_1792237081885@example.com",
+    "password": "$2a$10$qEoEchMnzBvVoocQeFqoOehsEJy4B/efj03E/TXW0m4XRhR4/vwEy",
+    "authProvider": "local",
+    "avatar": "",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792237081984"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad3756c9e26a1ba5fbf8cbc"
+    },
+    "name": "Muhammad Ali",
+    "email": "al44i@example.com",
+    "password": "$2a$10$FD06d7.lVFjv44J3ft8Ypediw4Ujo1yzFz79v6sB8GkegYuvHAH5q",
+    "role": "user",
+    "phone": "+92 300 1234567",
+    "age": {
+      "$numberInt": "25"
+    },
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792243052246"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792243052246"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad375b19e26a1ba5fbf8cc0"
+    },
+    "name": "Muhammad Ali",
+    "email": "samii99@gmail.com",
+    "password": "$2a$10$PAMhvTAypu5zlMNGTr8.seUR7w5mJQLtM/.t15WrvZ3DIWrkE.7f6",
+    "role": "user",
+    "phone": "+92 300 1234567",
+    "age": {
+      "$numberInt": "25"
+    },
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792243121776"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792243121776"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad37b36dcb458d7c4672d07"
+    },
+    "name": "User 1878",
+    "email": "user_1878_4063@example.com",
+    "password": "$2a$10$DmmG4OXsbANWR384B8seJOg7jyD.WeOnMZYmOt5h7dCHLx3vklYlO",
+    "role": "user",
+    "phone": "+92 300 1878567",
+    "age": {
+      "$numberInt": "35"
+    },
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792244534064"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792244534064"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8b67f3cd40b032fd807a8"
+    },
+    "name": "f2r v45vt45t",
+    "email": "bloxlux5504@gmail.com",
+    "password": "$2b$10$WAUWg6VEIz1x0Trc/XtnwuCB.PwDZ1h5bkpPYQ5WVLm7RJpPdhqY2",
+    "role": "user",
+    "phone": "",
+    "age": null,
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793635967093"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793635967093"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8d4fd2062c18c7906bdc8"
+    },
+    "name": "M.Ahmad",
+    "email": "bloxlux04ff@gmail.com",
+    "password": "$2b$10$eEu7/zFukr/MsBhi0iJlxuEyqkC.8T17crTVs6YegsElemwvXnOau",
+    "role": "user",
+    "phone": "",
+    "age": null,
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793643773195"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793643773195"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8d72d9db622078b9a3281"
+    },
+    "name": "ahmii",
+    "email": "ahmiimod@gmail.com",
+    "password": "$2b$10$nZ7P0ZavUZZGRnrJSty9Nu7CDpISQJMxqteXDtO.L/g3B5awjiWZG",
+    "role": "user",
+    "phone": "",
+    "age": null,
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793644333865"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794572061684"
+      }
+    },
+    "__v": {
+      "$numberInt": "1"
+    },
+    "cart": []
+  },
+  {
+    "_id": {
+      "$oid": "6ae8dba3a4d533197058a20f"
+    },
+    "name": "M.Ahmad",
+    "email": "bloxlux001@gmail.com",
+    "password": "$2b$10$lyNd/VEtcwhCQqHV0ce0t.FpcjlT8oivHGG5fOuaW2u42h33wWeRK",
+    "role": "user",
+    "phone": "",
+    "age": null,
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "cart": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "addedAt": {
+          "$date": {
+            "$numberLong": "1793645506732"
+          }
+        },
+        "_id": {
+          "$oid": "6ae8dbc2a4d533197058a210"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "addedAt": {
+          "$date": {
+            "$numberLong": "1793645637957"
+          }
+        },
+        "_id": {
+          "$oid": "6ae8dc45a4d533197058a211"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "addedAt": {
+          "$date": {
+            "$numberLong": "1793646289012"
+          }
+        },
+        "_id": {
+          "$oid": "6ae8ded1f557edd9d1374945"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "addedAt": {
+          "$date": {
+            "$numberLong": "1793646733132"
+          }
+        },
+        "_id": {
+          "$oid": "6ae8e08df557edd9d1374948"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "addedAt": {
+          "$date": {
+            "$numberLong": "1793646736359"
+          }
+        },
+        "_id": {
+          "$oid": "6ae8e090f557edd9d137494c"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "value": {
+          "$numberInt": "45000"
+        },
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "addedAt": {
+          "$date": {
+            "$numberLong": "1793646739888"
+          }
+        },
+        "_id": {
+          "$oid": "6ae8e093f557edd9d1374951"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793645475976"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794225485108"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8e6c63ca494a08d2dda2e"
+    },
+    "name": "M.Ahmad",
+    "email": "bloxlux007@gmail.com",
+    "password": "$2b$10$NMmOCNLcYumh44k/zAZbg.uSIOkufY.OOqCddGS7PUoGe16P951dy",
+    "role": "user",
+    "phone": "",
+    "age": null,
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "cart": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2e"
+        },
+        "name": "Celestial Crown Halo",
+        "value": {
+          "$numberInt": "96000"
+        },
+        "image": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400&auto=format&fit=crop&q=80",
+        "addedAt": {
+          "$date": {
+            "$numberLong": "1793648567337"
+          }
+        },
+        "_id": {
+          "$oid": "6ae8e7b73ca494a08d2dda2f"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2e"
+        },
+        "name": "Celestial Crown Halo",
+        "value": {
+          "$numberInt": "96000"
+        },
+        "image": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400&auto=format&fit=crop&q=80",
+        "addedAt": {
+          "$date": {
+            "$numberLong": "1793648574253"
+          }
+        },
+        "_id": {
+          "$oid": "6ae8e7be3ca494a08d2dda30"
+        }
+      },
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2c"
+        },
+        "name": "Shadow Phoenix Pet",
+        "value": {
+          "$numberInt": "68000"
+        },
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400&auto=format&fit=crop&q=80",
+        "addedAt": {
+          "$date": {
+            "$numberLong": "1793651282286"
+          }
+        },
+        "_id": {
+          "$oid": "6ae8f2528a55adee35a55816"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793648326844"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793651282286"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae9d8e4fe868e680b3f07df"
+    },
+    "name": "M.Ahmad",
+    "email": "bloxlux0001@gmail.com",
+    "password": "$2b$10$ho.exyzS221Oh1tUoeGiSu.5ITz3T7cK0F0A7vuGJl4Y/uHOIinRG",
+    "role": "user",
+    "phone": "",
+    "age": null,
+    "isActive": true,
+    "authProvider": "local",
+    "avatar": "",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "cart": [],
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793710308985"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794485587042"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6aeefd18ae013ae0cc5c545b"
+    },
+    "name": "ALI JUTT",
+    "email": "juttisbrand123456789@gmail.com",
+    "password": "$2b$10$PD6cW/e/Q1DopTv9IWgwpeCokMNduGn.RNZfRvi1VVfhhUaNMhJ7q",
+    "role": "user",
+    "phone": "",
+    "age": null,
+    "isActive": true,
+    "authProvider": "google",
+    "avatar": "https://lh3.googleusercontent.com/a/ACg8ocIrPI0SB7C3eqRaWctfhh9DycPQ8DQ55zpcCgo44hn39NT-qA=s96-c",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "cart": [
+      {
+        "itemId": {
+          "$oid": "6ae8c973b58ebef66864bd2d"
+        },
+        "name": "Demon Slayer Katana",
+        "value": {
+          "$numberInt": "36000"
+        },
+        "image": "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400&auto=format&fit=crop&q=80",
+        "addedAt": {
+          "$date": {
+            "$numberLong": "1794047988259"
+          }
+        },
+        "_id": {
+          "$oid": "6aeefff41fb02babf38312b9"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794047256078"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794050619129"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af2f619bc8067fa8ace7425"
+    },
+    "name": "Venom X",
+    "email": "gillahmii539@gmail.com",
+    "password": "$2b$10$xH9Qjj6TTbfcrKus/lWBzej274EmGQNK8moJGFENzG8UdacX6H/GO",
+    "role": "moderator",
+    "phone": "",
+    "age": null,
+    "isActive": true,
+    "authProvider": "google",
+    "avatar": "https://lh3.googleusercontent.com/a/ACg8ocIHCEPbbNdOiVI3t3uuDVBZh84wwhI8cf3x6logdzIC0yQDkVg=s96-c",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "cart": [],
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794307609211"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794486063636"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af5aea86702e072bdbb319a"
+    },
+    "name": "Scripts Admin",
+    "email": "scripts464@gmail.com",
+    "password": "$2a$10$eILH.wDGBp/pAtUR8AK5ce9WmQQe9ELTZZ/m/Qu132tIUL6qQ.5lu",
+    "role": "admin",
+    "isActive": true,
+    "authProvider": "google",
+    "__v": {
+      "$numberInt": "1"
+    },
+    "avatar": "https://lh3.googleusercontent.com/a/default-user",
+    "cart": [],
+    "phone": "",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794564897184"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af6f801bae3f9a9285fa3b1"
+    },
+    "name": "Wolf X",
+    "email": "bloxlux0011@gmail.com",
+    "password": "$2b$10$prlUtdN4XM0MAE1X/vWenuJSoOXINQVglG55nhBtYS1Qo0WWciTjW",
+    "role": "user",
+    "phone": "",
+    "age": null,
+    "isActive": true,
+    "authProvider": "google",
+    "avatar": "https://lh3.googleusercontent.com/a/default-user",
+    "resetPasswordToken": null,
+    "resetPasswordExpire": null,
+    "cart": [],
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794570241874"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794570249214"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af70c4339015cd603b14d8c"
+    },
+    "name": "Sami",
+    "email": "sami_trader@gmail.com",
+    "password": "$2b$10$LS2Rx1YQgw5ReS7owlBe4.NS8E/jMPIUAFyf1K5i8ZxF69ztiKMK.",
+    "role": "user",
+    "isActive": true,
+    "authProvider": "google",
+    "avatar": "/robot_avatar.svg",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794575427717"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794575427717"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  }
+]

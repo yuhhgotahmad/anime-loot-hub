@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Details | Anime Loot Hub</title>
+
+  <!-- Google Identity Services (OAuth / One-Tap) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- 🛡️ Diagnostic Network Logger & Top Google Auth Priority Runner -->
+  <script>
+    (function() {
+      window.addEventListener('error', function(event) {
+        console.error('🚨 [Client JS Error]:', {
+          message: event.message,
+          file: event.filename,
+          line: event.lineno,
+          column: event.colno,
+          stack: event.error ? event.error.stack : 'N/A'
+        });
+      });
+
+      window.addEventListener('unhandledrejection', function(event) {
+        console.error('🚨 [Unhandled Promise Rejection]:', {
+          reason: event.reason,
+          stack: event.reason && event.reason.stack ? event.reason.stack : 'N/A'
+        });
+      });
+
+      const rawFetch = window.fetch;
+      window.fetch = async function(...args) {
+        const url = typeof args[0] === 'string' ? args[0] : (args[0] && args[0].url ? args[0].url : 'unknown');
+        const options = args[1] || {};
+        const method = (options.method || 'GET').toUpperCase();
+        const start = performance.now();
+
+        console.log(`📤 [Network Request] ${method} ${url}`);
+
+        try {
+          const res = await rawFetch.apply(this, args);
+          const duration = (performance.now() - start).toFixed(1);
+
+          if (!res.ok) {
+            res.clone().text().then(bodyText => {
+              console.warn(`⚠️ [Network Error ${res.status}] ${method} ${url} (${duration}ms)\nDetails:`, bodyText);
+            }).catch(() => {});
+          } else {
+            console.log(`📥 [Network Response ${res.status}] ${method} ${url} (${duration}ms)`);
+          }
+
+          return res;
+        } catch (netErr) {
+          const duration = (performance.now() - start).toFixed(1);
+          console.error(`❌ [Network Failed] ${method} ${url} (${duration}ms):`, netErr);
+          throw netErr;
+        }
+      };
+
+      let activeEmail = '';
+      let activeToken = localStorage.getItem('anime_loot_auth_token') || '';
+      try {
+        const raw = localStorage.getItem('anime_loot_current_user');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.email) {
+            activeEmail = parsed.email.trim().toLowerCase();
+          }
+        }
+      } catch (e) {}
+
+      const authQuery = activeEmail
+        ? `?email=${encodeURIComponent(activeEmail)}${activeToken ? '&token=' + encodeURIComponent(activeToken) : ''}`
+        : (activeToken ? `?token=${encodeURIComponent(activeToken)}` : '');
+
+      console.log('🔐 [Google Auth] Firing top-priority Google Auth verification for:', activeEmail || 'Guest');
+      fetch('/api/auth/google' + authQuery)
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.success && data.user) {
+            console.log('✅ [Google Auth] Session active for account:', data.email, '| Role:', data.role, '| Token loaded');
+            if (data.token) localStorage.setItem('anime_loot_auth_token', data.token);
+            localStorage.setItem('anime_loot_current_user', JSON.stringify(data.user));
+          } else {
+            console.log('ℹ️ [Google Auth]:', data.message || 'No active session');
+          }
+        })
+        .catch(err => {
+          console.error('❌ [Google Auth Error]:', err);
+        });
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="product-page-shell">
+
+  <!-- Topbar Header -->
+  <header class="home-header">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <a href="/" class="dash-brand" aria-label="Anime Loot Hub">
+        <img src="/logo.png" alt="Anime Loot Hub" class="brand-logo-img">
+      </a>
+      <a href="/" class="btn-secondary header-btn" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;">
+        &larr; Back to Store
+      </a>
+    </div>
+
+    <!-- User Auth Area -->
+    <div id="item-auth-area" style="display: flex; align-items: center; gap: 0.5rem;">
+      <a href="/login.html" class="btn-secondary header-btn" style="text-decoration: none;">Sign In</a>
+      <a href="/signup.html" class="btn-action-3d header-btn" style="text-decoration: none;">Sign Up</a>
+    </div>
+  </header>
+
+  <!-- Breadcrumb Navigation -->
+  <nav class="product-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home Store</a>
+    <span>&rsaquo;</span>
+    <span id="bread-category">Category</span>
+    <span>&rsaquo;</span>
+    <span id="bread-title" style="color: #F8FAFC; font-weight: 700;">Loading...</span>
+  </nav>
+
+  <!-- Main Product Container (Daraz / OLX Style) -->
+  <main class="product-container">
+
+    <!-- Loading State -->
+    <div id="item-loading" style="text-align: center; padding: 4rem 1rem;">
+      <div style="font-size: 2.5rem; margin-bottom: 0.75rem;">⚡</div>
+      <p style="font-size: 1.15rem; font-weight: 800; color: #F8FAFC;">Loading Item Details...</p>
+      <p style="color: #94A3B8; font-size: 0.9rem; margin-top: 0.25rem;">Fetching live stats and trading values...</p>
+    </div>
+
+    <!-- Error State (If not found) -->
+    <div id="item-not-found" style="display: none; text-align: center; padding: 4rem 1.5rem; background: #0F172A; border: 1.5px dashed #334155; border-radius: 20px; max-width: 600px; margin: 2rem auto;">
+      <div style="font-size: 3rem; margin-bottom: 0.5rem;">🔍</div>
+      <h2 style="font-size: 1.5rem; font-weight: 900; color: #F8FAFC; margin-bottom: 0.5rem;">Item Not Found</h2>
+      <p style="color: #94A3B8; margin-bottom: 1.5rem;">The item you are looking for does not exist or may still be pending review.</p>
+      <a href="/" class="btn-action-3d" style="text-decoration: none; display: inline-flex;">&larr; Return to Live Catalog</a>
+    </div>
+
+    <!-- Loaded Product Content -->
+    <div id="item-content" style="display: none;">
+
+      <!-- Top Showcase: Image on Left/Top, Price & Actions on Right -->
+      <section class="product-hero-card">
+        
+        <!-- Left: Big Product Image Showcase -->
+        <div class="product-gallery-box">
+          <span id="item-rarity-badge" class="product-badge-corner">PRISMATIC</span>
+          <span class="product-sale-pill">-20% FLASH SALE</span>
+          <img id="item-hero-img" class="product-gallery-img" src="" alt="Loot Item">
+        </div>
+
+        <!-- Right: Product Name, Price Box & Buy/Cart Actions -->
+        <div class="product-info-col">
+          <h1 id="item-name" class="product-title">Item Name</h1>
+
+          <div class="product-category-row">
+            <span id="item-cat-pill" class="product-pill purple">Weapon</span>
+            <span id="item-rarity-pill" class="product-pill blue">Prismatic</span>
+            <span id="item-demand-pill" class="product-pill green">Demand: 10/10</span>
+          </div>
+
+          <div class="product-rating-box">
+            <span>⭐⭐⭐⭐⭐</span>
+            <strong>4.9 / 5</strong>
+            <span>&bull; Verified Community Loot</span>
+          </div>
+
+          <!-- Daraz-Style Price Box -->
+          <div class="product-price-card">
+            <div class="product-price-label">💎 Current Trading Value</div>
+            <div class="product-price-values">
+              <span id="item-val-sale" class="product-val-primary">💎 76,000</span>
+              <span id="item-val-orig" class="product-val-strike">💎 95,000</span>
+              <span class="product-val-discount">20% Flash Discount</span>
+            </div>
+          </div>
+
+          <!-- Daraz & E-Commerce App Style Trading Trust Highlights -->
+          <div class="product-highlights-card">
+            <div class="highlight-item">
+              <span class="highlight-icon">🛡️</span>
+              <div class="highlight-content">
+                <strong>100% Authentic Drop</strong>
+                <p>Verified item in Anime Loot Hub live catalog</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">⚡</span>
+              <div class="highlight-content">
+                <strong>Instant Trade Readiness</strong>
+                <p>High liquidity &bull; Fast community peer-to-peer exchange</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">📈</span>
+              <div class="highlight-content">
+                <strong>Live Valuation Tracking</strong>
+                <p>Realtime trading price synced with active market trades</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Specifications & Trading Information (iOS 27 Deep Obsidian Cyber-Glass Grid) -->
+      <section class="product-specs-section">
+        <h2 class="product-specs-title">🖥️ Item Specifications &amp; Trading Information</h2>
+        <div class="product-specs-grid">
+          <div class="spec-tile">
+            <span class="spec-tile-label">Base Trading Value</span>
+            <span class="spec-tile-val" id="spec-base-val">💎 45,000</span>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-tile-label">Market Demand</span>
+            <span class="spec-tile-val highlight" id="spec-demand">High Demand</span>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-tile-label">Price Trend</span>
+            <span class="spec-tile-val" id="spec-trend">— Rising</span>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-tile-label">Category</span>
+            <span class="spec-tile-val" id="spec-category">Weapon</span>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-tile-label">Rarity Tier</span>
+            <span class="spec-tile-val" id="spec-rarity">Legendary</span>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-tile-label">Item Weight</span>
+            <span class="spec-tile-val" id="spec-weight">N/A</span>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-tile-label">Listing Age</span>
+            <span class="spec-tile-val" id="spec-age">1 days</span>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-tile-label">Live Status</span>
+            <span class="spec-tile-val highlight" id="spec-sync">Active Sync</span>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-tile-label">Listed By</span>
+            <span class="spec-tile-val" id="spec-owner">Admin</span>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-tile-label">Verification Status</span>
+            <span class="spec-tile-val highlight" id="spec-status">✓ Approved &amp; Live</span>
+          </div>
+        </div>
+        <div style="margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.25rem;">
+          <h3 style="font-size: 1rem; font-weight: 800; color: #FFFFFF; margin-bottom: 0.4rem;">About This Item</h3>
+          <p id="spec-about" style="color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.6;">
+            A verified community loot item. Dynamic trading liquidity and live values synced with the Anime Loot Hub catalog.
+          </p>
+        </div>
+      </section>
+
+      <!-- Toast for actions -->
+      <div id="product-action-toast" style="display: none; position: fixed; bottom: 2rem; right: 2rem; z-index: 9999; padding: 1rem 1.5rem; border-radius: 14px; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,0.5); backdrop-filter: blur(20px);"></div>
+
+      <!-- More Items To Trade (Daraz-style Recommendations) -->
+      <section class="product-related-section">
+        <div class="product-related-header">
+          <div>
+            <h2 style="font-size: 1.4rem; font-weight: 900; color: #F8FAFC; letter-spacing: -0.01em;">Explore More Anime Loot</h2>
+            <p style="font-size: 0.85rem; color: #94A3B8; margin-top: 0.2rem;">Other verified items available in the live catalog</p>
+          </div>
+          <a href="/" class="btn-view-all-small">View All Items &rarr;</a>
+        </div>
+
+        <div id="related-items-grid" class="items-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // ==========================================
+    // Client Item Detail Logic
+    // ==========================================
+    let currentItem = null;
+
+    function slugify(text) {
+      return (text || '')
+        .toString()
+        .toLowerCase()
+        .trim()
+        .replace(/[\s\W-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function resolveItemImage(img) {
+      if (!img) return 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=600';
+      if (img.startsWith('http://') || img.startsWith('https://') || img.startsWith('data:') || img.startsWith('/')) {
+        return img;
+      }
+      return '/' + img;
+    }
+
+    const DEFAULT_ROBOT_AVATAR = "/robot_avatar.svg";
+    const FALLBACK_ROBOT_B64 = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWUxYjRiIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBmMTcyYSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaGYiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNjM2NmYxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDgiIGZpbGw9InVybCgjYmcpIiBzdHJva2U9IiM4MThjZjgiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxsaW5lIHgxPSI1MCIgeTE9IjI2IiB4Mj0iNTAiIHkyPSIxNSIgc3Ryb2tlPSIjYzdkMmZlIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjUwIiBjeT0iMTMiIHI9IjQuNSIgZmlsbD0iIzM4YmRmOCIvPgogIDxyZWN0IHg9IjE4IiB5PSI0MSIgd2lkdGg9IjYiIGhlaWdodD0iMTUiIHJ4PSIzIiBmaWxsPSIjOTRhM2I4Ii8+CiAgPHJlY3QgeD0iNzYiIHk9IjQxIiB3aWR0aD0iNiIgaGVpZ2h0PSIxNSIgcng9IjMiIGZpbGw9IiM5NGEzYjgiLz4KICA8cmVjdCB4PSIyNCIgeT0iMjciIHdpZHRoPSI1MiIgaGVpZ2h0PSI0MyIgcng9IjEyIiBmaWxsPSJ1cmwoI2hmKSIgc3Ryb2tlPSIjYTViNGZjIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxyZWN0IHg9IjMwIiB5PSIzNCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjIyIiByeD0iNiIgZmlsbD0iIzA5MGQxNiIvPgogIDxjaXJjbGUgY3g9IjQxIiBjeT0iNDUiIHI9IjQuNSIgZmlsbD0iIzM4YmRmOCIvPgogIDxjaXJjbGUgY3g9IjQxIiBjeT0iNDUiIHI9IjIiIGZpbGw9IiNmZmZmZmYiLz4KICA8Y2lyY2xlIGN4PSI1OSIgY3k9IjQ1IiByPSI0LjUiIGZpbGw9IiMzOGJkZjgiLz4KICA8Y2lyY2xlIGN4PSI1OSIgY3k9IjQ1IiByPSIyIiBmaWxsPSIjZmZmZmZmIi8+CiAgPHJlY3QgeD0iNDIiIHk9IjU5IiB3aWR0aD0iMTYiIGhlaWdodD0iMyIgcng9IjEuNSIgZmlsbD0iIzA2YjZkNCIvPgogIDxwYXRoIGQ9Ik0gMjggNzggUSA1MCA3MiA3MiA3OCBMIDc2IDk2IFEgNTAgOTkgMjQgOTYgWiIgZmlsbD0iIzMzNDE1NSIvPgogIDxjaXJjbGUgY3g9IjUwIiBjeT0iODUiIHI9IjMiIGZpbGw9IiMzOGJkZjgiLz4KPC9zdmc+";
+
+    function resolveUserAvatar(user) {
+      if (!user) return DEFAULT_ROBOT_AVATAR;
+      if (user.avatar && typeof user.avatar === 'string' && user.avatar.trim() && !user.avatar.includes('api.dicebear.com')) {
+        return user.avatar.trim();
+      }
+      return DEFAULT_ROBOT_AVATAR;
+    }
+
+    function checkUserSession() {
+      const authArea = document.getElementById("item-auth-area");
+      const rawUser = localStorage.getItem("anime_loot_current_user");
+
+      if (rawUser) {
+        try {
+          const user = JSON.parse(rawUser);
+          const role = (user.role || "user").toLowerCase();
+          const avatarUrl = resolveUserAvatar(user);
+
+          const dashboardBtn = (role === 'admin' || role === 'moderator')
+            ? `<a href="/dashboard/item-manager" class="btn-action-3d header-btn" style="text-decoration: none;">⚙️ Dashboard</a>`
+            : '';
+
+          authArea.innerHTML = `
+            <div style="display: flex; align-items: center; gap: 0.45rem;">
+              <img src="${escapeHtml(avatarUrl)}"
+                   onerror="this.onerror=null; this.src='${FALLBACK_ROBOT_B64}';"
+                   alt="${escapeHtml(user.fullName || user.name || 'User')}"
+                   style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #818cf8; object-fit: cover; background: #0f172a; flex-shrink: 0; box-shadow: 0 0 8px rgba(129, 140, 248, 0.35);">
+              <span class="role-pill ${role} header-role-pill">${role.toUpperCase()}</span>
+            </div>
+            ${dashboardBtn}
+            <button type="button" onclick="logoutUser()" class="btn-logout header-btn">Logout</button>
+          `;
+
+          // Realtime block check with server
+          if (user.email) {
+            fetch('/api/auth/verify-session?email=' + encodeURIComponent(user.email))
+              .then(res => res.json())
+              .then(data => {
+                if (data && data.blocked) {
+                  localStorage.removeItem("anime_loot_auth_token");
+                  localStorage.removeItem("anime_loot_current_user");
+                  alert("Account Suspended: Your account has been blocked by an administrator. Access Denied.");
+                  window.location.href = "/login.html?blocked=1";
+                }
+              })
+              .catch(() => {});
+          }
+        } catch (e) {}
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("anime_loot_auth_token");
+      localStorage.removeItem("anime_loot_current_user");
+      window.location.href = "/";
+    }
+
+    async function loadItemDetails() {
+      const path = window.location.pathname;
+      const slug = path.replace('/item/', '').replace(/\/$/, '').trim();
+
+      if (!slug) {
+        showError();
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/items/${encodeURIComponent(slug)}`);
+        const data = await res.json();
+
+        if (res.ok && data.success && data.item) {
+          renderItem(data.item);
+          loadRelatedItems(data.item);
+        } else {
+          showError();
+        }
+      } catch (err) {
+        console.error("Error loading item details:", err);
+        showError();
+      }
+    }
+
+    function showError() {
+      document.getElementById("item-loading").style.display = "none";
+      document.getElementById("item-not-found").style.display = "block";
+      document.getElementById("item-content").style.display = "none";
+    }
+
+    function renderItem(item) {
+      currentItem = item;
+      document.title = `${item.name} | Anime Loot Hub`;
+
+      const origVal = Number(item.value || 0);
+      const saleVal = Math.round(origVal * 0.8);
+
+      // Breadcrumb
+      document.getElementById("bread-category").textContent = item.category || "Item";
+      document.getElementById("bread-title").textContent = item.name;
+
+      // Image & Hero
+      const imgEl = document.getElementById("item-hero-img");
+      imgEl.src = resolveItemImage(item.image || item.imageUrl);
+      imgEl.onerror = () => { imgEl.src = "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=600"; };
+
+      document.getElementById("item-rarity-badge").textContent = (item.rarity || "Legendary").toUpperCase();
+      document.getElementById("item-name").textContent = item.name;
+
+      // Badges
+      document.getElementById("item-cat-pill").textContent = item.category || "Item";
+      document.getElementById("item-rarity-pill").textContent = item.rarity || "Legendary";
+      document.getElementById("item-demand-pill").textContent = `Demand: ${item.demand || "High"}`;
+
+      // Prices
+      document.getElementById("item-val-sale").textContent = `💎 ${saleVal.toLocaleString()}`;
+      document.getElementById("item-val-orig").textContent = `💎 ${origVal.toLocaleString()}`;
+
+      // Specs
+      const specBase = document.getElementById("spec-base-val");
+      if (specBase) specBase.textContent = `💎 ${origVal.toLocaleString()}`;
+      const specDemand = document.getElementById("spec-demand");
+      if (specDemand) specDemand.textContent = `${item.demand || "High"} Demand`;
+      const specCat = document.getElementById("spec-category");
+      if (specCat) specCat.textContent = item.category || "Item";
+      const specRarity = document.getElementById("spec-rarity");
+      if (specRarity) specRarity.textContent = item.rarity || "Legendary";
+      const specOwner = document.getElementById("spec-owner");
+      if (specOwner) specOwner.textContent = (item.seller && (item.seller.fullName || item.seller.name)) || "Admin";
+      const specAbout = document.getElementById("spec-about");
+      if (specAbout && item.description) specAbout.textContent = item.description;
+
+      document.getElementById("item-loading").style.display = "none";
+      document.getElementById("item-content").style.display = "block";
+    }
+
+    async function loadRelatedItems(current) {
+      const container = document.getElementById("related-items-grid");
+      if (!container) return;
+
+      try {
+        const res = await fetch("/api/items");
+        const data = await res.json();
+        if (res.ok && data.success && Array.isArray(data.items)) {
+          const others = data.items.filter(i => i._id !== current._id).slice(0, 4);
+          if (others.length === 0) {
+            container.innerHTML = `<p style="color: #64748B;">No other items available.</p>`;
+            return;
+          }
+
+          container.innerHTML = others.map(item => {
+            const origVal = Number(item.value);
+            const saleVal = Math.round(origVal * 0.8);
+            const cleanSlug = slugify(item.name);
+
+            return `
+              <a href="/item/${cleanSlug}" class="item-card-3d clickable-card" style="text-decoration: none; color: inherit; display: block; position: relative;">
+                <div class="item-image-wrap">
+                  <span class="item-rarity-badge">${escapeHtml(item.rarity || "Legendary")}</span>
+                  <span class="sale-badge-corner">-20% SALE</span>
+                  <img class="item-image" src="${escapeHtml(resolveItemImage(item.image || item.imageUrl))}" alt="${escapeHtml(item.name)}" onerror="this.src='https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400';">
+                </div>
+                <div class="item-card-body">
+                  <span class="item-category-tag">${escapeHtml(item.category || "Pet")} &bull; Demand: ${escapeHtml(item.demand || "High")}</span>
+                  <h3 class="item-name">${escapeHtml(item.name)}</h3>
+                  
+                  <div class="item-value-box">
+                    <span class="item-value-label">20% Flash Sale</span>
+                    <div style="display: flex; align-items: baseline; gap: 0.45rem;">
+                      <span class="item-value-num">💎 ${saleVal.toLocaleString()}</span>
+                      <span style="text-decoration: line-through; color: #94A3B8; font-size: 0.8rem; font-weight: 700;">💎 ${origVal.toLocaleString()}</span>
+                    </div>
+                  </div>
+                  <p style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">View item page &rarr;</p>
+                </div>
+              </a>
+            `;
+          }).join("");
+        }
+      } catch (err) {}
+    }
+
+    function showToast(message, isSuccess = true) {
+      const toast = document.getElementById("product-action-toast");
+      if (!toast) return;
+      toast.style.display = "block";
+      toast.style.background = isSuccess ? "rgba(6, 78, 59, 0.9)" : "rgba(69, 10, 10, 0.9)";
+      toast.style.color = isSuccess ? "#6EE7B7" : "#FCA5A5";
+      toast.style.border = `1px solid ${isSuccess ? "rgba(52, 211, 153, 0.5)" : "rgba(239, 68, 68, 0.5)"}`;
+      toast.style.boxShadow = isSuccess ? "0 10px 30px rgba(16, 185, 129, 0.35)" : "0 10px 30px rgba(239, 68, 68, 0.35)";
+      toast.textContent = message;
+
+      setTimeout(() => {
+        toast.style.display = "none";
+      }, 3500);
+    }
+
+    async function handleBuyAction() {
+      if (!currentItem) return;
+      const rawUser = localStorage.getItem("anime_loot_current_user");
+      let userEmail = "Guest";
+      if (rawUser) {
+        try { userEmail = JSON.parse(rawUser).email || "Guest"; } catch(e){}
+      }
+
+      try {
+        const res = await fetch("/api/items/buy", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ itemId: currentItem._id, userEmail })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast(`🎉 Purchase successful for "${currentItem.name}"!`, true);
+        } else {
+          showToast(data.error || "Purchase could not be processed.", false);
+          if (data && data.blocked) {
+            localStorage.removeItem("anime_loot_auth_token");
+            localStorage.removeItem("anime_loot_current_user");
+            setTimeout(() => { window.location.href = "/login.html?blocked=1"; }, 1500);
+          }
+        }
+      } catch (err) {
+        showToast("Network error executing purchase.", false);
+      }
+    }
+
+    async function handleCartAction() {
+      if (!currentItem) return;
+      const rawUser = localStorage.getItem("anime_loot_current_user");
+      let userEmail = "Guest";
+      if (rawUser) {
+        try { userEmail = JSON.parse(rawUser).email || "Guest"; } catch(e){}
+      }
+
+      try {
+        const res = await fetch("/api/cart/add", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ itemId: currentItem._id, userEmail, saleValue: Math.round(Number(currentItem.value) * 0.8) })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast(`🛒 "${currentItem.name}" added to your cart!`, true);
+        } else {
+          showToast(data.error || "Failed to add to cart.", false);
+          if (data && data.blocked) {
+            localStorage.removeItem("anime_loot_auth_token");
+            localStorage.removeItem("anime_loot_current_user");
+            setTimeout(() => { window.location.href = "/login.html?blocked=1"; }, 1500);
+          }
+        }
+      } catch (err) {
+        showToast("Network error adding to cart.", false);
+      }
+    }
+
+    function handleShareItem() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          showToast("🔗 Item link copied to clipboard!", true);
+        }).catch(() => {
+          showToast("Link: " + window.location.href, true);
+        });
+      } else {
+        showToast("Link: " + window.location.href, true);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      checkUserSession();
+      loadItemDetails();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "anime-loot-hub-auth",
+  "version": "1.0.0",
+  "description": "Premium 3D Signup and Login system for Anime Loot Hub",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "auth",
+    "signup",
+    "login",
+    "saas"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mongoose": "^9.11.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5",
+    "vite": "^8.3.8",
+    "ws": "^8.22.2"
+  }
+}
